@@ -1,17 +1,17 @@
 /* 위본모터스(주) 아우디 분당 전시장 · 가용재고 데이터
-   기준일 2026-12-18 · 총 291대 / 11개 차종
+   기준일 2026-12-19 · 총 292대 / 10개 차종
    출처: 위본모터스 AutoCRM · 재고차량조회
    이 파일은 scripts/build_stock.py 가 재고표 xlsx에서 자동 생성합니다.
    새 재고표로 다시 생성한 뒤 `mini-app update` 하면 페이지에 그대로 반영됩니다. */
 window.AUDI_STOCK = {
- "asOf": "2026-12-18",
+ "asOf": "2026-12-19",
  "source": "위본모터스 AutoCRM · 재고차량조회",
- "total": 291,
+ "total": 292,
  "models": [
   {
    "name": "A6",
-   "units": 138,
-   "specs": 28,
+   "units": 141,
+   "specs": 29,
    "rows": [
     {
      "trim": "45 TFSI quattro S-line",
@@ -43,7 +43,7 @@ window.AUDI_STOCK = {
      "ext": "미소스 블랙",
      "hex": "#15161A",
      "int": "블랙",
-     "units": 9
+     "units": 10
     },
     {
      "trim": "40 TFSI S-line",
@@ -83,6 +83,14 @@ window.AUDI_STOCK = {
      "ext": "미소스 블랙",
      "hex": "#15161A",
      "int": "펄 베이지",
+     "units": 2
+    },
+    {
+     "trim": "40 TFSI Advanced",
+     "year": "2026",
+     "ext": "피르마멘트 블루 / 브릴리언트 블랙",
+     "hex": "#2A4468",
+     "int": "블랙",
      "units": 2
     },
     {
@@ -678,7 +686,7 @@ window.AUDI_STOCK = {
   },
   {
    "name": "A3",
-   "units": 15,
+   "units": 14,
    "specs": 4,
    "rows": [
     {
@@ -695,7 +703,7 @@ window.AUDI_STOCK = {
      "ext": "글레이셔 화이트",
      "hex": "#E6E8EA",
      "int": "블랙",
-     "units": 5
+     "units": 4
     },
     {
      "trim": "40 TFSI quattro Premium",
@@ -835,21 +843,6 @@ window.AUDI_STOCK = {
      "ext": "글레이셔 화이트",
      "hex": "#E6E8EA",
      "int": "블랙 / 레드 스티칭",
-     "units": 1
-    }
-   ]
-  },
-  {
-   "name": "Q8",
-   "units": 1,
-   "specs": 1,
-   "rows": [
-    {
-     "trim": "TDI quattro 210kW Premium",
-     "year": "2027",
-     "ext": "미소스 블랙",
-     "hex": "#15161A",
-     "int": "그레이",
      "units": 1
     }
    ]
