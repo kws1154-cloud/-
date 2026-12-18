@@ -332,6 +332,8 @@ a.v:hover{color:#FFFFFF;text-decoration:underline;text-decoration-color:rgba(255
   font-weight:550;
   line-height:1.45;
   letter-spacing:-.02em;
+  -webkit-user-select:text;
+  user-select:text;
 }
 .addr-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
 .chip{
@@ -595,50 +597,43 @@ a.v:hover{color:#FFFFFF;text-decoration:underline;text-decoration-color:rgba(255
     }
   }
 
-  /* 주소 복사 — 버튼 안에서 결과를 알려 주고, 권한이 없으면 선택 복사로 대신한다. */
+  /* 주소 복사 — 화면의 주소를 실제로 선택한 뒤 복사를 시도한다.
+     복사가 막히는 화면에서도 주소가 선택된 채 남아 있어 길게 눌러 복사할 수 있다. */
   var copyBtn = document.getElementById("copyAddr");
   var copyLabel = document.getElementById("copyLabel");
   var copyStatus = document.getElementById("copyStatus");
   var copyTimer = null;
   function showCopyResult(ok) {
-    if (copyLabel) copyLabel.textContent = ok ? "복사됨" : "복사 실패";
+    if (copyLabel) copyLabel.textContent = ok ? "복사됨" : "길게 눌러 복사";
     if (copyBtn) copyBtn.classList.toggle("is-done", ok);
-    if (copyStatus) copyStatus.textContent = ok ? "주소를 복사했습니다." : "주소를 복사하지 못했습니다.";
+    if (copyStatus) copyStatus.textContent = ok ? "주소를 복사했습니다." : "주소가 선택되었습니다. 길게 눌러 복사하세요.";
     window.clearTimeout(copyTimer);
     copyTimer = window.setTimeout(function () {
       if (copyLabel) copyLabel.textContent = "주소 복사";
       if (copyBtn) copyBtn.classList.remove("is-done");
       if (copyStatus) copyStatus.textContent = "";
-    }, 1800);
+    }, 2200);
   }
-  function legacyCopy(text) {
-    var area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.left = "-9999px";
-    area.style.top = "0";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    area.setSelectionRange(0, text.length);
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
-    document.body.removeChild(area);
-    showCopyResult(ok);
+  function selectAddress() {
+    var addr = document.getElementById("addrText");
+    if (!addr) return false;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(addr);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      return true;
+    } catch (err) {
+      return false;
+    }
   }
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
-      var text = copyBtn.getAttribute("data-copy") || "";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          showCopyResult(true);
-        }, function () {
-          legacyCopy(text);
-        });
-      } else {
-        legacyCopy(text);
-      }
+      selectAddress();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      showCopyResult(ok);
     });
   }
 })();
