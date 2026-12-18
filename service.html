@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전국 아우디 공식 서비스센터</title>
+<style>
+/* 손님에게 보내는 안내 페이지.
+   바탕 흰색, 카드 없이 목록만. 글자는 검정 세 단계, 색은 담당자 전화번호의
+   아우디 레드(#BB0A30) 한 점. 다크 모드는 같은 화면의 불을 낮춘 것. */
+:root{
+  --bg:#FFFFFF;
+  --fill:#F2F3F5;
+  --fill-2:#E9EBEE;
+  --text:#111214;
+  --quiet:#5C616A;
+  --faint:#6F747C;
+  --key:#111214;
+  --on-key:#FFFFFF;
+  --red:#BB0A30;
+  --line:#ECEEF1;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121316;
+    --fill:#1E2025;
+    --fill-2:#2A2D33;
+    --text:#F2F3F5;
+    --quiet:#AEB4BD;
+    --faint:#9AA0AA;
+    --key:#F2F3F5;
+    --on-key:#111214;
+    --red:#FF6B84;
+    --line:#24272C;
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;line-height:1.5;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 18px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:8px}
+
+/* ── 머리 ── */
+header{padding:26px 0 0}
+h1{
+  margin:0;font-size:clamp(21px,5.6vw,25px);line-height:1.3;
+  font-weight:700;letter-spacing:-.03em;
+}
+.sub{margin:7px 0 0;font-size:13px;color:var(--quiet)}
+
+/* ── 검색 ── */
+.finder{position:sticky;top:0;z-index:10;background:var(--bg);margin:0 -18px;padding:16px 18px 10px}
+.search{
+  display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;
+  background:var(--fill);border-radius:12px;
+}
+.search:focus-within{box-shadow:inset 0 0 0 2px var(--key)}
+#q{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;font:inherit;font-size:15px;color:var(--text)}
+#q::placeholder{color:var(--faint)}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.x{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin-right:-8px;color:var(--quiet)}
+.x svg{width:13px;height:13px}
+
+.tabs{display:flex;gap:6px;margin:10px 0 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:none;height:38px;padding:0 14px;border-radius:999px;
+  background:var(--fill);color:var(--quiet);
+  font-size:14px;font-weight:500;white-space:nowrap;
+  transition:background .15s ease-out,color .15s ease-out,transform .12s ease-out;
+}
+.tab:active{transform:scale(.97)}
+.tab.is-on{background:var(--key);color:var(--on-key);font-weight:600}
+
+/* ── 목록 ── */
+.status{margin:12px 0 0;font-size:12.5px;color:var(--faint)}
+.list{list-style:none;margin:2px 0 0;padding:0}
+.row{padding:18px 0 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row[hidden]{display:none}
+.cname{margin:0;font-size:16.5px;font-weight:650;letter-spacing:-.02em;line-height:1.35}
+.caddr{margin:4px 0 0;font-size:14px;color:var(--quiet);line-height:1.45;-webkit-user-select:text;user-select:text}
+.btns{display:flex;gap:6px;margin:12px 0 0}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:42px;padding:0 14px;border-radius:10px;
+  background:var(--fill);color:var(--text);
+  font-size:14px;font-weight:600;letter-spacing:0;white-space:nowrap;
+  transition:background .15s ease-out,transform .12s ease-out;
+}
+.btn:active{transform:scale(.97)}
+.btn.call{background:var(--key);color:var(--on-key);flex:1;min-width:0;font-variant-numeric:tabular-nums}
+.btn.copy.done{background:var(--fill-2);color:var(--quiet)}
+
+/* ── 결과 없음 ── */
+.none{padding:40px 0;text-align:center;font-size:14px;color:var(--quiet)}
+.none[hidden]{display:none}
+.none button{display:inline-block;margin-top:12px;height:40px;padding:0 16px;border-radius:10px;background:var(--fill);font-size:14px;font-weight:600}
+
+/* ── 담당자 ── */
+footer{margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.who{margin:0;font-size:12.5px;line-height:1.7;color:var(--quiet)}
+.who b{font-weight:600;color:var(--text)}
+.who a{color:var(--red);font-weight:600;white-space:nowrap}
+.src{margin:6px 0 0;font-size:11.5px;color:var(--faint);line-height:1.6}
+@media (min-width:640px){
+  .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+  .row{border-top:1px solid var(--line)}
+  .row:nth-child(-n+2){border-top:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>아우디 공식 서비스센터 안내</h1>
+    <p class="sub">전국 31개소 · 2026. 12. 18. 기준</p>
+  </header>
+
+  <div class="finder">
+    <div class="search">
+      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+             placeholder="센터명 또는 지역 검색" aria-label="서비스센터 검색">
+      <button class="x" id="clear" type="button" aria-label="검색어 지우기" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="tabs" role="group" aria-label="지역 선택">
+        <button class="tab is-on" type="button" aria-pressed="true" data-group="all">전체</button>
+        <button class="tab" type="button" aria-pressed="false" data-group="seoul">서울</button>
+        <button class="tab" type="button" aria-pressed="false" data-group="gyeonggi">경기/인천</button>
+        <button class="tab" type="button" aria-pressed="false" data-group="chungcheong">충청/강원</button>
+        <button class="tab" type="button" aria-pressed="false" data-group="yeongnam">영남</button>
+        <button class="tab" type="button" aria-pressed="false" data-group="honam">호남</button>
+        <button class="tab" type="button" aria-pressed="false" data-group="jeju">제주</button>
+    </div>
+  </div>
+
+  <p class="status" id="status">31개 센터</p>
+
+  <ul class="list">
+      <li class="row" data-group="seoul" data-key="아우디서비스개포서울서울시강남구논현로18길9025731463025731463">
+        <p class="cname">아우디 서비스 개포</p>
+        <p class="caddr">서울시 강남구 논현로 18길 9</p>
+        <div class="btns">
+          <a class="btn call" href="tel:025731463">02-573-1463</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%A1%9C%2018%EA%B8%B8%209" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="서울시 강남구 논현로 18길 9" aria-label="아우디 서비스 개포 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="seoul" data-key="아우디서비스김포공항서울서울강서구하늘길38롯데몰김포공항점p102640732400264073240">
+        <p class="cname">아우디 서비스 김포공항</p>
+        <p class="caddr">서울 강서구 하늘길 38 롯데몰 김포공항점 P1</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0264073240">02-6407-3240</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%ED%95%98%EB%8A%98%EA%B8%B8%2038%20%EB%A1%AF%EB%8D%B0%EB%AA%B0%20%EA%B9%80%ED%8F%AC%EA%B3%B5%ED%95%AD%EC%A0%90%20P1" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="서울 강서구 하늘길 38 롯데몰 김포공항점 P1" aria-label="아우디 서비스 김포공항 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="seoul" data-key="아우디서비스남산서울서울중구동호로211027981468027981468">
+        <p class="cname">아우디 서비스 남산</p>
+        <p class="caddr">서울 중구 동호로 211</p>
+        <div class="btns">
+          <a class="btn call" href="tel:027981468">02-798-1468</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%8F%99%ED%98%B8%EB%A1%9C%20211" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="서울 중구 동호로 211" aria-label="아우디 서비스 남산 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="seoul" data-key="아우디서비스동대문서울서울특별시동대문구천호대로44502342500330234250033">
+        <p class="cname">아우디 서비스 동대문</p>
+        <p class="caddr">서울특별시 동대문구 천호대로 445</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0234250033">02-3425-0033</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%B2%9C%ED%98%B8%EB%8C%80%EB%A1%9C%20445" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="서울특별시 동대문구 천호대로 445" aria-label="아우디 서비스 동대문 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="seoul" data-key="아우디서비스송파대로서울서울특별시송파구충민로2길802218502000221850200">
+        <p class="cname">아우디 서비스 송파대로</p>
+        <p class="caddr">서울특별시 송파구 충민로 2길 8</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0221850200">02-2185-0200</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%B6%A9%EB%AF%BC%EB%A1%9C%202%EA%B8%B8%208" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="서울특별시 송파구 충민로 2길 8" aria-label="아우디 서비스 송파대로 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="seoul" data-key="아우디서비스석촌서울서울특별시송파구삼학사로26024241463024241463">
+        <p class="cname">아우디 서비스 석촌</p>
+        <p class="caddr">서울특별시 송파구 삼학사로 26</p>
+        <div class="btns">
+          <a class="btn call" href="tel:024241463">02-424-1463</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%82%BC%ED%95%99%EC%82%AC%EB%A1%9C%2026" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="서울특별시 송파구 삼학사로 26" aria-label="아우디 서비스 석촌 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="gyeonggi" data-key="아우디서비스강동인천/경기경기도하남시미사강변중앙로3303179302000317930200">
+        <p class="cname">아우디 서비스 강동</p>
+        <p class="caddr">경기도 하남시 미사강변중앙로 33</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0317930200">031-793-0200</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%95%98%EB%82%A8%EC%8B%9C%20%EB%AF%B8%EC%82%AC%EA%B0%95%EB%B3%80%EC%A4%91%EC%95%99%EB%A1%9C%2033" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="경기도 하남시 미사강변중앙로 33" aria-label="아우디 서비스 강동 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="gyeonggi" data-key="아우디서비스분당인천/경기경기도성남시분당구새마을로3103171582550317158255">
+        <p class="cname">아우디 서비스 분당</p>
+        <p class="caddr">경기도 성남시 분당구 새마을로 31</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0317158255">031-715-8255</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%EC%83%88%EB%A7%88%EC%9D%84%EB%A1%9C%2031" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="경기도 성남시 분당구 새마을로 31" aria-label="아우디 서비스 분당 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="gyeonggi" data-key="아우디서비스서수원인천/경기경기도수원시권선구권선로3085지하1층아우디서비스센터0318067711903180677119">
+        <p class="cname">아우디 서비스 서수원</p>
+        <p class="caddr">경기도 수원시 권선구 권선로 308-5 지하1층 아우디 서비스센터</p>
+        <div class="btns">
+          <a class="btn call" href="tel:03180677119">031-8067-7119</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EA%B6%8C%EC%84%A0%EA%B5%AC%20%EA%B6%8C%EC%84%A0%EB%A1%9C%20308-5%20%EC%A7%80%ED%95%981%EC%B8%B5%20%EC%95%84%EC%9A%B0%EB%94%94%20%EC%84%9C%EB%B9%84%EC%8A%A4%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="경기도 수원시 권선구 권선로 308-5 지하1층 아우디 서비스센터" aria-label="아우디 서비스 서수원 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="gyeonggi" data-key="아우디서비스수원인천/경기경기도용인시기흥구중부대로19403163400330316340033">
+        <p class="cname">아우디 서비스 수원</p>
+        <p class="caddr">경기도 용인시 기흥구 중부대로 194</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0316340033">031-634-0033</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EC%A4%91%EB%B6%80%EB%8C%80%EB%A1%9C%20194" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="경기도 용인시 기흥구 중부대로 194" aria-label="아우디 서비스 수원 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="gyeonggi" data-key="아우디서비스안양인천/경기경기도안양시동안구벌말로870315183303003151833030">
+        <p class="cname">아우디 서비스 안양</p>
+        <p class="caddr">경기도 안양시 동안구 벌말로 87</p>
+        <div class="btns">
+          <a class="btn call" href="tel:03151833030">031-5183-3030</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%EB%B2%8C%EB%A7%90%EB%A1%9C%2087" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="경기도 안양시 동안구 벌말로 87" aria-label="아우디 서비스 안양 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="gyeonggi" data-key="아우디서비스인천인천/경기인천광역시남동구논현고잔로128번길6603243314630324331463">
+        <p class="cname">아우디 서비스 인천</p>
+        <p class="caddr">인천광역시 남동구 논현고잔로 128번길 66</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0324331463">032-433-1463</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EB%8F%99%EA%B5%AC%20%EB%85%BC%ED%98%84%EA%B3%A0%EC%9E%94%EB%A1%9C%20128%EB%B2%88%EA%B8%B8%2066" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="인천광역시 남동구 논현고잔로 128번길 66" aria-label="아우디 서비스 인천 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="gyeonggi" data-key="아우디서비스일산인천/경기경기도고양시일산서구송파로13103190514630319051463">
+        <p class="cname">아우디 서비스 일산</p>
+        <p class="caddr">경기도 고양시 일산서구 송파로 131</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0319051463">031-905-1463</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC%20%EC%86%A1%ED%8C%8C%EB%A1%9C%20131" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="경기도 고양시 일산서구 송파로 131" aria-label="아우디 서비스 일산 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="chungcheong" data-key="아우디서비스대전충청/대전대전광역시대덕구신탄진로34104286288020428628802">
+        <p class="cname">아우디 서비스 대전</p>
+        <p class="caddr">대전광역시 대덕구 신탄진로 341</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0428628802">042-862-8802</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8C%80%EB%8D%95%EA%B5%AC%20%EC%8B%A0%ED%83%84%EC%A7%84%EB%A1%9C%20341" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="대전광역시 대덕구 신탄진로 341" aria-label="아우디 서비스 대전 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="chungcheong" data-key="아우디서비스천안충청/대전충청남도천안시서북구쌍용대로245성정동93204156359000415635900">
+        <p class="cname">아우디 서비스 천안</p>
+        <p class="caddr">충청남도 천안시 서북구 쌍용대로 245 (성정동 932)</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0415635900">041-563-5900</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84%20%EC%B2%9C%EC%95%88%EC%8B%9C%20%EC%84%9C%EB%B6%81%EA%B5%AC%20%EC%8C%8D%EC%9A%A9%EB%8C%80%EB%A1%9C%20245%20%28%EC%84%B1%EC%A0%95%EB%8F%99%20932%29" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="충청남도 천안시 서북구 쌍용대로 245 (성정동 932)" aria-label="아우디 서비스 천안 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="chungcheong" data-key="아우디서비스청주충청/대전충북청주시서원구남이면2순환로167504328588020432858802">
+        <p class="cname">아우디 서비스 청주</p>
+        <p class="caddr">충북 청주시 서원구 남이면 2순환로 1675</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0432858802">043-285-8802</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EC%B6%A9%EB%B6%81%20%EC%B2%AD%EC%A3%BC%EC%8B%9C%20%EC%84%9C%EC%9B%90%EA%B5%AC%20%EB%82%A8%EC%9D%B4%EB%A9%B4%202%EC%88%9C%ED%99%98%EB%A1%9C%201675" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="충북 청주시 서원구 남이면 2순환로 1675" aria-label="아우디 서비스 청주 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="chungcheong" data-key="아우디서비스원주강원/원주강원도원주시치악로1221703376487870337648787">
+        <p class="cname">아우디 서비스 원주</p>
+        <p class="caddr">강원도 원주시 치악로 1221-7</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0337648787">033-764-8787</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%EB%8F%84%20%EC%9B%90%EC%A3%BC%EC%8B%9C%20%EC%B9%98%EC%95%85%EB%A1%9C%201221-7" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="강원도 원주시 치악로 1221-7" aria-label="아우디 서비스 원주 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="yeongnam" data-key="아우디서비스대구경북/대구대구광역시서구서대구로63길505335520000533552000">
+        <p class="cname">아우디 서비스 대구</p>
+        <p class="caddr">대구광역시 서구 서대구로 63길 5</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0533552000">053-355-2000</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EC%84%9C%EB%8C%80%EA%B5%AC%EB%A1%9C%2063%EA%B8%B8%205" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="대구광역시 서구 서대구로 63길 5" aria-label="아우디 서비스 대구 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="yeongnam" data-key="아우디서비스서대구경북/대구대구광역시달서구와룡로17005378002000537800200">
+        <p class="cname">아우디 서비스 서대구</p>
+        <p class="caddr">대구광역시 달서구 와룡로 170</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0537800200">053-780-0200</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%9C%EA%B5%AC%20%EC%99%80%EB%A3%A1%EB%A1%9C%20170" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="대구광역시 달서구 와룡로 170" aria-label="아우디 서비스 서대구 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="yeongnam" data-key="아우디서비스수성경북/대구대구광역시수성구들안로18505376150000537615000">
+        <p class="cname">아우디 서비스 수성</p>
+        <p class="caddr">대구광역시 수성구 들안로 185</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0537615000">053-761-5000</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%84%B1%EA%B5%AC%20%EB%93%A4%EC%95%88%EB%A1%9C%20185" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="대구광역시 수성구 들안로 185" aria-label="아우디 서비스 수성 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="yeongnam" data-key="아우디서비스금정부산부산시금정구중앙대로166105151200080515120008">
+        <p class="cname">아우디 서비스 금정</p>
+        <p class="caddr">부산시 금정구 중앙대로 1661</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0515120008">051-512-0008</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EC%8B%9C%20%EA%B8%88%EC%A0%95%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C%201661" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="부산시 금정구 중앙대로 1661" aria-label="아우디 서비스 금정 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="yeongnam" data-key="아우디서비스민락부산부산광역시수영구무학로6005175949000517594900">
+        <p class="cname">아우디 서비스 민락</p>
+        <p class="caddr">부산광역시 수영구 무학로 60</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0517594900">051-759-4900</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EB%AC%B4%ED%95%99%EB%A1%9C%2060" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="부산광역시 수영구 무학로 60" aria-label="아우디 서비스 민락 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="yeongnam" data-key="아우디서비스양산경남/울산경상남도양산시양산대로122205537574000553757400">
+        <p class="cname">아우디 서비스 양산</p>
+        <p class="caddr">경상남도 양산시 양산대로 1222</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0553757400">055-375-7400</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%96%91%EC%82%B0%EC%8B%9C%20%EC%96%91%EC%82%B0%EB%8C%80%EB%A1%9C%201222" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="경상남도 양산시 양산대로 1222" aria-label="아우디 서비스 양산 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="yeongnam" data-key="아우디서비스울산경남/울산울산광역시남구돋질로35605226830030522683003">
+        <p class="cname">아우디 서비스 울산</p>
+        <p class="caddr">울산광역시 남구 돋질로 356</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0522683003">052-268-3003</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%8F%8B%EC%A7%88%EB%A1%9C%20356" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="울산광역시 남구 돋질로 356" aria-label="아우디 서비스 울산 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="yeongnam" data-key="아우디서비스진주경남/울산경남진주시천수로2941신안동05574655000557465500">
+        <p class="cname">아우디 서비스 진주</p>
+        <p class="caddr">경남 진주시 천수로 294-1 (신안동)</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0557465500">055-746-5500</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EC%A7%84%EC%A3%BC%EC%8B%9C%20%EC%B2%9C%EC%88%98%EB%A1%9C%20294-1%20%28%EC%8B%A0%EC%95%88%EB%8F%99%29" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="경남 진주시 천수로 294-1 (신안동)" aria-label="아우디 서비스 진주 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="yeongnam" data-key="아우디서비스창원경남/울산경상남도창원시마산합포구서성로1105524122000552412200">
+        <p class="cname">아우디 서비스 창원</p>
+        <p class="caddr">경상남도 창원시 마산합포구 서성로 11</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0552412200">055-241-2200</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%B0%BD%EC%9B%90%EC%8B%9C%20%EB%A7%88%EC%82%B0%ED%95%A9%ED%8F%AC%EA%B5%AC%20%EC%84%9C%EC%84%B1%EB%A1%9C%2011" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="경상남도 창원시 마산합포구 서성로 11" aria-label="아우디 서비스 창원 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="honam" data-key="아우디서비스전주전북/전주전라북도완주군콩쥐팥쥐로96406329000000632900000">
+        <p class="cname">아우디 서비스 전주</p>
+        <p class="caddr">전라북도 완주군 콩쥐팥쥐로 964</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0632900000">063-290-0000</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%20%EC%99%84%EC%A3%BC%EA%B5%B0%20%EC%BD%A9%EC%A5%90%ED%8C%A5%EC%A5%90%EB%A1%9C%20964" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="전라북도 완주군 콩쥐팥쥐로 964" aria-label="아우디 서비스 전주 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="honam" data-key="아우디서비스광주전남/광주광주광역시남구송암로24번가길1806252459590625245959">
+        <p class="cname">아우디 서비스 광주</p>
+        <p class="caddr">광주광역시 남구 송암로 24번가길 18</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0625245959">062-524-5959</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%86%A1%EC%95%94%EB%A1%9C%2024%EB%B2%88%EA%B0%80%EA%B8%B8%2018" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="광주광역시 남구 송암로 24번가길 18" aria-label="아우디 서비스 광주 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="honam" data-key="아우디서비스목포전남/광주전라남도목포시옥암동10911606180316770618031677">
+        <p class="cname">아우디 서비스 목포</p>
+        <p class="caddr">전라남도 목포시 옥암동 1091-16</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0618031677">061-803-1677</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EC%A0%84%EB%9D%BC%EB%82%A8%EB%8F%84%20%EB%AA%A9%ED%8F%AC%EC%8B%9C%20%EC%98%A5%EC%95%94%EB%8F%99%201091-16" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="전라남도 목포시 옥암동 1091-16" aria-label="아우디 서비스 목포 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="honam" data-key="아우디서비스순천전남/광주전라남도순천시왕지5길406172435000617243500">
+        <p class="cname">아우디 서비스 순천</p>
+        <p class="caddr">전라남도 순천시 왕지5길 4</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0617243500">061-724-3500</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EC%A0%84%EB%9D%BC%EB%82%A8%EB%8F%84%20%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%99%95%EC%A7%805%EA%B8%B8%204" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="전라남도 순천시 왕지5길 4" aria-label="아우디 서비스 순천 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+      <li class="row" data-group="jeju" data-key="아우디서비스제주제주제주특별자치도제주시원남2길706472550000647255000">
+        <p class="cname">아우디 서비스 제주</p>
+        <p class="caddr">제주특별자치도 제주시 원남2길 7</p>
+        <div class="btns">
+          <a class="btn call" href="tel:0647255000">064-725-5000</a>
+          <a class="btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%9B%90%EB%82%A82%EA%B8%B8%207" target="_blank" rel="noopener">지도</a>
+          <button class="btn copy" type="button" data-addr="제주특별자치도 제주시 원남2길 7" aria-label="아우디 서비스 제주 주소 복사"><span>복사</span></button>
+        </div>
+      </li>
+  </ul>
+
+  <div class="none" id="none" hidden>
+    <p style="margin:0">찾으시는 센터가 없습니다.</p>
+    <button id="reset" type="button">전체 보기</button>
+  </div>
+
+  <footer>
+    <p class="who">담당자 · 위본모터스 분당 <b>기완성 팀장</b> <a href="tel:01041707587">010-4170-7587</a> · <a href="https://open.kakao.com/o/gMTRtX1i" target="_blank" rel="noopener">카톡 1:1</a></p>
+    <p class="src">아우디코리아 공식 홈페이지 안내(2026. 12. 18. 확인) 기준입니다. 센터 정보는 바뀔 수 있으니 방문 전 전화로 확인해 주세요.</p>
+  </footer>
+
+</div>
+<script>
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var input = document.getElementById('q');
+  var clearBtn = document.getElementById('clear');
+  var status = document.getElementById('status');
+  var none = document.getElementById('none');
+  var resetBtn = document.getElementById('reset');
+  var group = 'all';
+
+  function norm(s) {
+    return (s || '').toLowerCase().replace(/[\s\-().·,]/g, '');
+  }
+
+  function render() {
+    var q = norm(input.value.trim());
+    var shown = 0;
+    rows.forEach(function (row) {
+      var okGroup = group === 'all' || row.getAttribute('data-group') === group;
+      var okText = !q || row.getAttribute('data-key').indexOf(q) !== -1;
+      if (okGroup && okText) { row.removeAttribute('hidden'); shown++; }
+      else { row.setAttribute('hidden', ''); }
+    });
+    status.textContent = shown + '개 센터';
+    none.hidden = shown !== 0;
+    clearBtn.hidden = input.value.length === 0;
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      group = tab.getAttribute('data-group');
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
+  input.addEventListener('input', render);
+  clearBtn.addEventListener('click', function () {
+    input.value = '';
+    input.focus();
+    render();
+  });
+  resetBtn.addEventListener('click', function () {
+    input.value = '';
+    group = 'all';
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-group') === 'all';
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    render();
+  });
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function flash(btn, ok) {
+    var label = btn.querySelector('span') || btn;
+    var before = label.getAttribute('data-label') || label.textContent;
+    label.setAttribute('data-label', before);
+    btn.classList.toggle('done', ok);
+    label.textContent = ok ? '복사됨' : '길게 복사';
+    window.setTimeout(function () {
+      btn.classList.remove('done');
+      label.textContent = before;
+    }, 1800);
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('.copy')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      flash(btn, legacyCopy(btn.getAttribute('data-addr') || ''));
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
