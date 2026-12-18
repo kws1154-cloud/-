@@ -198,12 +198,11 @@ const won = n => Number(String(n).replace(/,/g,'')).toLocaleString('ko-KR');
 
 function priceLines(t){
   const out=[];
-  (t.price||[]).forEach(p=>{
+  (t.price||[]).forEach((p,i)=>{
     const n = Number(String(p.amount).replace(/,/g,''));
     if(!n || n < 10000000) return;
-    const tax = p.tax ? (p.tax+'%') : '';
-    if(p.note) out.push({amount:won(p.amount), label:'7월 24일 이후 통관', tax:tax||'5.0%'});
-    else out.push({amount:won(p.amount), label:tax ? '개별소비세 '+tax : '', tax:''});
+    if(p.note) out.push({amount:won(p.amount), label:'7월 24일 이후 통관'});
+    else out.push({amount:won(p.amount), label:'개별소비세 '+(p.tax||(i===0?'3.5':'5.0'))+'%'});
   });
   return out;
 }
@@ -216,7 +215,8 @@ function range(m){
   const list = m.trims.map(t=>Number(String((t.price[0]||{}).amount||0).replace(/,/g,''))).filter(n=>n>10000000);
   if(!list.length) return '';
   const min=Math.min(...list), max=Math.max(...list);
-  return (min/10000).toFixed(0)+'만'+(min===max?'':' ~ '+(max/10000).toFixed(0)+'만');
+  const a=Math.round(min/10000), b=Math.round(max/10000);
+  return a.toLocaleString('ko-KR')+'만'+(a===b?'':' ~ '+b.toLocaleString('ko-KR')+'만');
 }
 
 /* ── 탭 ─────────────────────────────── */
@@ -321,6 +321,7 @@ function renderModel(v,m){
     const dl=el('dl','specs');
     t.specs.forEach(sp=>{
       if(!sp.v) return;
+      sp.v = sp.v.replace(/^3종\s*\(\s*\)?$/,'3종').replace(/^X$/,'미적용');
       const r=el('div','r');
       r.innerHTML='<dt>'+sp.k+'</dt><dd>'+sp.v+'</dd>';
       dl.appendChild(r);
@@ -492,23 +493,28 @@ function copySpec(m,t,btn){
   const text=buildCopy(m,t);
   const done=()=>{ btn.classList.add('done'); btn.querySelector('span').textContent='복사 완료 — 붙여넣기 하세요';
     setTimeout(()=>{ btn.classList.remove('done'); btn.querySelector('span').textContent='사양 복사 (전달용)'; },2200); };
-  try{
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(()=>{ done(); toast('사양을 복사했어요. 카톡·문자에 붙여넣기 하세요.'); })
-        .catch(()=>legacy(text,btn,done));
-    } else legacy(text,btn,done);
-  }catch(e){ legacy(text,btn,done); }
+  if(legacyCopy(text)){ done(); toast('사양을 복사했어요. 카톡·문자에 붙여넣기 하세요.'); return; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>{ done(); toast('사양을 복사했어요. 카톡·문자에 붙여넣기 하세요.'); })
+      .catch(()=>fallbackSelect(text,btn));
+    return;
+  }
+  fallbackSelect(text,btn);
 }
-function legacy(text,btn,done){
+function legacyCopy(text){
   let ok=false;
   try{
     const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
-    ta.style.cssText='position:fixed;top:-1000px;left:0;opacity:0';
-    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length);
-    ok=document.execCommand('copy'); document.body.removeChild(ta);
+    ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;padding:0;border:0';
+    document.body.appendChild(ta);
+    if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
+      const r=document.createRange(); r.selectNodeContents(ta); const s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      ta.setSelectionRange(0,text.length);
+    } else { ta.focus(); ta.select(); }
+    ok=document.execCommand('copy');
+    document.body.removeChild(ta);
   }catch(e){ ok=false; }
-  if(ok){ done(); toast('사양을 복사했어요. 카톡·문자에 붙여넣기 하세요.'); }
-  else fallbackSelect(text,btn);
+  return ok;
 }
 
 /* ── 시작 ───────────────────────────── */
