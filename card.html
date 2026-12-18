@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090B">
+<title>기완성 팀장 | 아우디 분당 위본모터스 온라인 명함</title>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   이 페이지가 화면 밖에서 무엇일 수 있는지:
+   1) 무광 검정 금속 명함 — 은빛 각인, 한 줄기 아우디 레드, 금박 등급 배지
+   2) 밤의 쇼룸 — 어두운 유리 바닥, 스포트라이트, 차 옆에 선 사람
+   3) 짙은 가죽 명함첩 — 가죽 결, 금박 이름, 안쪽에 꽂힌 카드 한 장
+
+   고른 것: 무광 검정 금속 명함. 손님 지갑에 들어가는 명함 한 장처럼, 화면 안에
+   카드 하나만 놓는다. 바탕은 거의 검정인 #08090B, 카드는 미세한 금속 광택이
+   도는 #101114. 이름과 연락처는 은백색으로 또렷하게, 전화 상담만 아우디 레드
+   (#BB0A30)로 채우고, Gold Grade 배지에만 금색(#D4B47A)을 쓴다. 사진은 명함에
+   붙은 정장 증명사진처럼 좌측에 크게 두고, 모든 버튼은 한 손 엄지에 닿게 놓는다.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --bg:#08090B;
+  --card:#101114;
+  --card-hi:#191B20;
+  --text:#F4F5F7;
+  --dim:#B1B6BE;
+  --mute:#9298A1;
+  --line:rgba(255,255,255,.085);
+  --line-strong:rgba(255,255,255,.16);
+  --red:#BB0A30;
+  --red-hi:#D5143D;
+  --red-deep:#920724;
+  --gold:#D4B47A;
+  --gold-soft:rgba(212,180,122,.12);
+  --radius:26px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{
+  margin:0;
+  min-height:100dvh;
+  color:var(--text);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  letter-spacing:-.01em;
+  word-break:keep-all;
+  -webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(90% 48% at 50% -12%, rgba(255,255,255,.13), transparent 62%),
+    radial-gradient(60% 32% at 100% 16%, rgba(187,10,48,.10), transparent 72%),
+    radial-gradient(55% 36% at 0% 92%, rgba(212,180,122,.045), transparent 72%),
+    var(--bg);
+  background-attachment:fixed;
+}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid #FF6B84;outline-offset:3px;border-radius:10px}
+
+.stage{
+  min-height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  padding:12px 10px calc(14px + env(safe-area-inset-bottom));
+}
+.card{
+  position:relative;
+  width:100%;
+  max-width:460px;
+  padding:16px 16px 14px;
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:
+    radial-gradient(110% 42% at 50% 0%, rgba(255,255,255,.095), transparent 66%),
+    linear-gradient(155deg, #1B1D22 0%, #121418 32%, #0D0F12 100%);
+  border:1px solid var(--line-strong);
+  box-shadow:
+    0 32px 80px rgba(0,0,0,.62),
+    0 6px 18px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.20),
+    inset 0 0 0 1px rgba(255,255,255,.025);
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:
+    repeating-linear-gradient(116deg, rgba(255,255,255,.016) 0 1px, transparent 1px 5px);
+  opacity:.55;
+  mix-blend-mode:screen;
+}
+
+/* ── 상단 표기 ─────────────────────────────────────────── */
+.head{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:26px;
+  margin-bottom:13px;
+}
+.wordmark{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#E7E9ED;
+}
+.wordmark svg{width:70px;height:22px;display:block}
+.wordmark span{
+  font-family:"Barlow Condensed","Pretendard",sans-serif;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.19em;
+  line-height:1;
+}
+.grade{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  min-height:26px;
+  padding:0 10px 0 8px;
+  border-radius:999px;
+  border:1px solid rgba(212,180,122,.42);
+  background:linear-gradient(145deg, rgba(212,180,122,.17), rgba(212,180,122,.07));
+  color:var(--gold);
+  font-family:"Barlow Condensed","Pretendard",sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.12em;
+  line-height:1;
+  white-space:nowrap;
+}
+.grade svg{width:12px;height:12px;flex:none}
+
+/* ── 사진과 이름 ───────────────────────────────────────── */
+.identity{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:minmax(112px, 40%) minmax(0,1fr);
+  align-items:center;
+  gap:18px;
+  margin-bottom:15px;
+}
+.portrait{
+  position:relative;
+  aspect-ratio:516 / 774;
+  border-radius:16px;
+  overflow:hidden;
+  background:#34373C;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:
+    0 15px 32px rgba(0,0,0,.48),
+    inset 0 1px 0 rgba(255,255,255,.20);
+}
+.portrait img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 20%;
+  filter:saturate(.88) contrast(1.035);
+}
+.portrait::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07), inset 0 -22px 30px rgba(8,9,11,.12);
+  pointer-events:none;
+}
+.who{min-width:0}
+.org{
+  margin:0 0 11px;
+  color:var(--dim);
+  font-size:13.5px;
+  font-weight:500;
+  line-height:1.45;
+  letter-spacing:-.015em;
+}
+.org span{color:var(--mute)}
+h1{
+  margin:0;
+  font-size:clamp(30px, 8.7vw, 36px);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-.055em;
+  white-space:nowrap;
+}
+h1 .role{
+  display:inline-block;
+  margin-left:3px;
+  font-size:.52em;
+  font-weight:650;
+  letter-spacing:-.03em;
+  color:#D6D9DE;
+  vertical-align:.16em;
+}
+.dealer{
+  margin:10px 0 0;
+  color:var(--mute);
+  font-size:12px;
+  font-weight:550;
+  letter-spacing:.035em;
+}
+
+/* ── 핵심 원터치 버튼 ──────────────────────────────────── */
+.actions{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:13px;
+}
+.act{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  min-width:0;
+  min-height:88px;
+  padding:11px 4px 10px;
+  border-radius:17px;
+  border:1px solid transparent;
+  text-align:center;
+  text-decoration:none;
+  overflow:hidden;
+  touch-action:manipulation;
+  transition:transform .14s ease, filter .14s ease, box-shadow .14s ease;
+}
+.act svg{width:24px;height:24px;display:block;margin-bottom:3px;flex:none}
+.act-label{
+  display:block;
+  max-width:100%;
+  font-size:clamp(12.8px, 3.55vw, 14px);
+  font-weight:750;
+  line-height:1.25;
+  letter-spacing:-.035em;
+  white-space:nowrap;
+}
+.act-sub{
+  display:block;
+  max-width:100%;
+  font-size:10.5px;
+  font-weight:550;
+  line-height:1.25;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.act:active{transform:scale(.972)}
+.act-call{
+  color:#FFFFFF;
+  background:linear-gradient(155deg, var(--red-hi) 0%, var(--red) 52%, var(--red-deep) 100%);
+  border-color:rgba(255,255,255,.12);
+  box-shadow:
+    0 12px 24px rgba(187,10,48,.29),
+    inset 0 1px 0 rgba(255,255,255,.24);
+}
+.act-call .act-sub{color:rgba(255,255,255,.86);font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:12px;letter-spacing:.055em}
+.act-kakao{
+  color:#111214;
+  background:linear-gradient(158deg, #FFFFFF 0%, #ECEDEF 100%);
+  border-color:rgba(255,255,255,.7);
+  box-shadow:
+    0 10px 22px rgba(0,0,0,.34),
+    inset 0 -1px 0 rgba(0,0,0,.10);
+}
+.act-kakao .act-sub{color:#555B64;letter-spacing:-.015em}
+.act-save{
+  color:var(--text);
+  background:linear-gradient(155deg, #292C33 0%, #181A1F 100%);
+  border-color:rgba(255,255,255,.15);
+  box-shadow:
+    0 10px 22px rgba(0,0,0,.30),
+    inset 0 1px 0 rgba(255,255,255,.10);
+}
+.act-save svg{color:var(--gold)}
+.act-save .act-sub{color:#ADB3BC}
+
+/* ── 연락처 상세 ──────────────────────────────────────── */
+.details{
+  position:relative;
+  z-index:1;
+  border-top:1px solid var(--line);
+}
+.row{
+  display:grid;
+  grid-template-columns:67px minmax(0,1fr);
+  align-items:center;
+  min-height:44px;
+  padding:0 2px;
+  border-bottom:1px solid var(--line);
+}
+.row:last-child{border-bottom:0}
+.k{
+  color:var(--mute);
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.02em;
+  line-height:1.3;
+}
+.v{
+  min-width:0;
+  color:var(--text);
+  font-size:14.5px;
+  font-weight:550;
+  line-height:1.35;
+  letter-spacing:-.015em;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+a.v{display:inline-flex;align-items:center;min-height:44px;transition:color .14s ease}
+a.v:hover{color:#FFFFFF;text-decoration:underline;text-decoration-color:rgba(255,255,255,.32);text-underline-offset:4px}
+.v.num{font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:17px;font-weight:550;letter-spacing:.035em}
+.row-addr{align-items:start;padding-top:10px;padding-bottom:8px;min-height:0}
+.row-addr .k{padding-top:5px}
+.addr-text{
+  display:block;
+  color:var(--text);
+  font-size:14px;
+  font-weight:550;
+  line-height:1.45;
+  letter-spacing:-.02em;
+}
+.addr-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:44px;
+  padding:0 12px;
+  border-radius:11px;
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.045);
+  color:#DDE0E5;
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1;
+  letter-spacing:-.01em;
+  text-decoration:none;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:background .14s ease, border-color .14s ease, transform .14s ease;
+}
+.chip svg{width:14px;height:14px;flex:none}
+.chip:active{transform:scale(.97);background:rgba(255,255,255,.09)}
+.chip:hover{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.075)}
+.chip.is-done{
+  color:var(--gold);
+  border-color:rgba(212,180,122,.42);
+  background:var(--gold-soft);
+}
+
+/* ── 하단 안내 링크와 서명 ─────────────────────────────── */
+.more{
+  position:relative;
+  z-index:1;
+  display:grid;
+  gap:6px;
+  margin-top:10px;
+}
+.more a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:52px;
+  padding:8px 12px 8px 14px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(135deg, rgba(255,255,255,.055), rgba(255,255,255,.022));
+  text-decoration:none;
+  transition:background .14s ease, border-color .14s ease, transform .14s ease;
+}
+.more a:active{transform:scale(.985);background:rgba(255,255,255,.085)}
+.more a:hover{border-color:rgba(255,255,255,.2)}
+.more-txt{display:flex;flex-direction:column;min-width:0}
+.more strong{font-size:13.5px;font-weight:650;line-height:1.35;letter-spacing:-.02em;color:#E8EAEE}
+.more small{margin-top:1px;color:#9399A2;font-size:11px;font-weight:500;line-height:1.35}
+.more svg{width:18px;height:18px;flex:none;color:#A8AEB8}
+.colophon{
+  position:relative;
+  z-index:1;
+  margin:10px 0 0;
+  text-align:center;
+  color:#8E949E;
+  font-size:10.5px;
+  font-weight:500;
+  line-height:1.4;
+  letter-spacing:.02em;
+}
+.sr-only{
+  position:absolute;
+  width:1px;height:1px;
+  padding:0;margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+@media (max-width:365px){
+  .stage{padding-left:7px;padding-right:7px}
+  .card{padding-left:12px;padding-right:12px;border-radius:22px}
+  .identity{gap:14px}
+  .head{margin-bottom:11px}
+  .wordmark span{display:none}
+  .act{min-height:84px;padding-left:2px;padding-right:2px}
+  .act-sub{font-size:10px}
+  .act-call .act-sub{font-size:11px}
+  .row{grid-template-columns:60px minmax(0,1fr)}
+  .v{font-size:13.5px}
+  .v.num{font-size:16px}
+  .chip{padding:0 10px;font-size:12px}
+}
+@media (min-width:620px){
+  .stage{padding:36px 24px calc(36px + env(safe-area-inset-bottom))}
+  .card{padding:22px 22px 18px}
+  .identity{gap:22px;margin-bottom:18px}
+  .head{margin-bottom:17px}
+  .actions{gap:10px;margin-bottom:16px}
+  .act{min-height:96px}
+  .act-label{font-size:14.5px}
+  .act-sub{font-size:11px}
+  .row{min-height:48px}
+  .v{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <main class="card" aria-label="기완성 팀장 온라인 명함">
+
+    <header class="head">
+      <div class="wordmark" aria-label="Audi">
+        <svg viewBox="0 0 92 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1">
+          <circle cx="13" cy="14" r="11"/>
+          <circle cx="35" cy="14" r="11"/>
+          <circle cx="57" cy="14" r="11"/>
+          <circle cx="79" cy="14" r="11"/>
+        </svg>
+        <span>AUDI</span>
+      </div>
+      <div class="grade" aria-label="Audi Gold Grade">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l1.65 5.15L14.8 8l-5.15 1.65L8 14.8 6.35 9.65 1.2 8l5.15-1.65z" fill="currentColor"/></svg>
+        <span>GOLD GRADE</span>
+      </div>
+    </header>
+
+    <section class="identity" aria-label="프로필">
+      <div class="portrait">
+        <img src="profile.jpg" width="516" height="774" alt="기완성 팀장 정장 프로필 사진">
+      </div>
+      <div class="who">
+        <p class="org">위본모터스(주)<br><span>아우디 분당 전시장</span></p>
+        <h1>기완성 <span class="role">팀장</span></h1>
+        <p class="dealer">아우디 공식딜러</p>
+      </div>
+    </section>
+
+    <nav class="actions" aria-label="빠른 연락">
+      <a class="act act-call" href="tel:01041707587" aria-label="전화 상담 010-4170-7587">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.91.35 1.8.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c1 .35 1.9.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span class="act-label">전화 상담</span>
+        <span class="act-sub">010-4170-7587</span>
+      </a>
+
+      <a class="act act-kakao" href="https://open.kakao.com/o/gMTRtX1i" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 1대1 상담 열기">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          <path d="M8.2 11.6h.01M12 11.6h.01M15.8 11.6h.01" stroke-width="2.5"/>
+        </svg>
+        <span class="act-label">카톡 1:1 상담</span>
+        <span class="act-sub">open.kakao.com</span>
+      </a>
+
+      <a class="act act-save" id="saveContact" href="#" download="기완성_팀장_위본모터스.vcf" aria-label="연락처 파일 vCard 저장">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9.5" cy="7.5" r="3.5"/>
+          <path d="M3.5 20c0-3.1 2.7-5.3 6-5.3 1.3 0 2.5.3 3.5.9"/>
+          <path d="M19 8v6M16 11h6"/>
+        </svg>
+        <span class="act-label">연락처 저장</span>
+        <span class="act-sub">.vcf 명함</span>
+      </a>
+    </nav>
+
+    <section class="details" aria-label="연락처 정보">
+      <div class="row">
+        <span class="k">휴대전화</span>
+        <a class="v num" href="tel:01041707587">010-4170-7587</a>
+      </div>
+      <div class="row">
+        <span class="k">전시장</span>
+        <a class="v num" href="tel:0317430000">031-743-0000</a>
+      </div>
+      <div class="row">
+        <span class="k">이메일</span>
+        <a class="v" href="mailto:kws@webonmotors.com">kws@webonmotors.com</a>
+      </div>
+      <div class="row row-addr">
+        <span class="k">주소</span>
+        <div class="v">
+          <span class="addr-text" id="addrText">경기도 성남시 분당구 새마을로 31</span>
+          <div class="addr-tools">
+            <a class="chip" href="https://maps.google.com/?cid=3502692692194114895" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              지도 보기
+            </a>
+            <button class="chip" id="copyAddr" type="button" data-copy="경기도 성남시 분당구 새마을로 31">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+              <span id="copyLabel">주소 복사</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="k">홈페이지</span>
+        <a class="v" href="https://www.webonmotors.co.kr" target="_blank" rel="noopener noreferrer">www.webonmotors.co.kr</a>
+      </div>
+    </section>
+
+    <nav class="more" aria-label="아우디 분당 전시장 안내">
+      <a href="./">
+        <span class="more-txt">
+          <strong>즉시출고 재고 · 견적 상담</strong>
+          <small>아우디 분당 전시장</small>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="./service.html">
+        <span class="more-txt">
+          <strong>전국 서비스센터 안내</strong>
+          <small>가까운 공식 서비스센터 찾기</small>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <p class="colophon">위본모터스(주) 아우디 공식딜러 · 분당 전시장</p>
+    <span class="sr-only" id="copyStatus" role="status" aria-live="polite"></span>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* 연락처 저장 — 휴대폰 연락처 앱이 읽는 vCard 3.0 파일을 그 자리에서 만든다. */
+  var saveLink = document.getElementById("saveContact");
+  if (saveLink) {
+    var vcfLines = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N;CHARSET=UTF-8:기;완성;;;",
+      "FN;CHARSET=UTF-8:기완성 팀장",
+      "ORG;CHARSET=UTF-8:위본모터스(주) 아우디 공식딜러;아우디 분당 전시장",
+      "TITLE;CHARSET=UTF-8:팀장",
+      "TEL;TYPE=CELL,VOICE:+82-10-4170-7587",
+      "TEL;TYPE=WORK,VOICE:+82-31-743-0000",
+      "EMAIL;TYPE=WORK,INTERNET:kws@webonmotors.com",
+      "ADR;TYPE=WORK;CHARSET=UTF-8:;;경기도 성남시 분당구 새마을로 31;성남시;경기도;13572;대한민국",
+      "URL:https://www.webonmotors.co.kr",
+      "URL;TYPE=KAKAO:https://open.kakao.com/o/gMTRtX1i",
+      "NOTE;CHARSET=UTF-8:아우디 공식딜러 위본모터스(주) 아우디 분당 전시장 · Gold Grade",
+      "END:VCARD",
+      ""
+    ];
+    var vcfText = "\uFEFF" + vcfLines.join("\r\n");
+    var fileName = "기완성_팀장_위본모터스.vcf";
+    try {
+      var vcfBlob = new Blob([vcfText], { type: "text/vcard;charset=utf-8" });
+      saveLink.href = URL.createObjectURL(vcfBlob);
+      saveLink.setAttribute("download", fileName);
+    } catch (err) {
+      saveLink.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(vcfText);
+      saveLink.setAttribute("download", fileName);
+    }
+  }
+
+  /* 주소 복사 — 버튼 안에서 결과를 알려 주고, 권한이 없으면 선택 복사로 대신한다. */
+  var copyBtn = document.getElementById("copyAddr");
+  var copyLabel = document.getElementById("copyLabel");
+  var copyStatus = document.getElementById("copyStatus");
+  var copyTimer = null;
+  function showCopyResult(ok) {
+    if (copyLabel) copyLabel.textContent = ok ? "복사됨" : "복사 실패";
+    if (copyBtn) copyBtn.classList.toggle("is-done", ok);
+    if (copyStatus) copyStatus.textContent = ok ? "주소를 복사했습니다." : "주소를 복사하지 못했습니다.";
+    window.clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(function () {
+      if (copyLabel) copyLabel.textContent = "주소 복사";
+      if (copyBtn) copyBtn.classList.remove("is-done");
+      if (copyStatus) copyStatus.textContent = "";
+    }, 1800);
+  }
+  function legacyCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    area.style.top = "0";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(area);
+    showCopyResult(ok);
+  }
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var text = copyBtn.getAttribute("data-copy") || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopyResult(true);
+        }, function () {
+          legacyCopy(text);
+        });
+      } else {
+        legacyCopy(text);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
