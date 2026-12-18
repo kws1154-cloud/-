@@ -1,0 +1,1379 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>기완성 팀장 · 아우디 분당 위본모터스</title>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   이 페이지가 화면 밖에서 무엇일 수 있는지:
+   1) 밤의 쇼룸 — 검정 광택 바닥, 차 위로 떨어지는 스포트라이트 웅덩이
+   2) 명함 케이스 — 짙은 가죽, 금박 각인, 카드 한 장
+   3) 서킷 피트 레인 — 아스팔트, 흰 라인, 붉은 피트 박스
+
+   고른 것: 밤의 쇼룸. 위본모터스 아우디 분당은 20시까지 불이 켜진 유리 상자이고,
+   이 페이지는 그 안으로 손님을 데려가는 초대장이다. 바탕은 검정(#07080A),
+   천장에서 떨어지는 흰 스포트라이트 웅덩이, 그리고 아우디 레드(#BB0A30) 한 점.
+   모든 것은 바닥에 반사되듯 얇은 선 위에 놓인다. 값은 명패처럼 크게, 색은 점 하나로.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --ink:#07080A;
+  --panel:#0D1014;
+  --panel-2:#11151A;
+  --line:rgba(255,255,255,.10);
+  --line-soft:rgba(255,255,255,.06);
+  --text:#F4F5F7;
+  --dim:#ADB3BC;
+  --mute:#868D97;
+  --red:#BB0A30;
+  --red-bright:#E1143C;
+  --gold:#C9A96A;
+  --radius:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark;background:var(--ink);-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color:var(--text);
+  font-size:16px;
+  line-height:1.6;
+  letter-spacing:-.01em;
+  background:
+    radial-gradient(120% 70% at 50% -18%, rgba(255,255,255,.085), transparent 58%),
+    radial-gradient(60% 36% at 88% 0%, rgba(187,10,48,.20), transparent 62%),
+    radial-gradient(50% 30% at 6% 24%, rgba(255,255,255,.035), transparent 60%),
+    var(--ink);
+  background-attachment:fixed;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red-bright);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.num{font-family:"Barlow Condensed","Pretendard",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+
+/* ── 상단 바 ─────────────────────────────────────────── */
+.topbar{padding:14px 0 0}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim);letter-spacing:.02em}
+.brand b{color:var(--text);font-weight:600;letter-spacing:-.01em}
+.rings-mark{width:44px;height:15px;flex:none;opacity:.92}
+.fresh{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--mute);white-space:nowrap}
+.dot-live{width:6px;height:6px;border-radius:50%;background:#4CD08A;box-shadow:0 0 0 4px rgba(76,208,138,.12)}
+
+/* ── 히어로 ──────────────────────────────────────────── */
+.hero{position:relative;margin-top:14px;padding:28px 0 0;isolation:isolate}
+.hero::before{
+  content:"";position:absolute;inset:-60px -20vw 0;z-index:-1;
+  background:
+    radial-gradient(60% 100% at 18% 0%, rgba(255,255,255,.10), transparent 62%),
+    radial-gradient(46% 80% at 74% -10%, rgba(255,255,255,.055), transparent 60%);
+  pointer-events:none;
+}
+.hero-rings{position:absolute;right:-70px;top:6px;width:430px;max-width:90vw;opacity:.07;z-index:-1;pointer-events:none}
+.hero-top{display:grid;grid-template-columns:88px 1fr;gap:18px;align-items:center}
+.portrait{
+  width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:center 22%;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.9), inset 0 0 0 3px rgba(255,255,255,.04);
+  background:#15181c;
+}
+.grade{
+  display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px 0 8px;
+  border:1px solid rgba(201,169,106,.5);border-radius:999px;
+  color:var(--gold);font-size:11px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;
+  background:rgba(201,169,106,.07);
+}
+.grade svg{width:20px;height:8px}
+h1{
+  margin:10px 0 2px;font-size:clamp(30px,8vw,46px);line-height:1.05;
+  letter-spacing:-.035em;font-weight:700;
+}
+h1 span{font-weight:400;font-size:.55em;color:var(--dim);letter-spacing:-.01em;margin-left:2px}
+.dealer{margin:6px 0 0;font-size:14px;color:var(--dim)}
+.dealer b{color:var(--text);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:13.5px;color:var(--dim)}
+.hero-meta a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:1px}
+.hero-meta a:hover{border-color:var(--red-bright);color:#fff}
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.hero-actions .wide{grid-column:1/-1}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;padding:0 18px;border-radius:12px;border:1px solid transparent;
+  font-size:15px;font-weight:600;letter-spacing:-.01em;text-decoration:none;cursor:pointer;
+  background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);
+  transition:transform .12s ease, background .18s ease, border-color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.985)}
+.btn .ico{width:16px;height:16px;flex:none;opacity:.9}
+.btn-red{background:linear-gradient(180deg,#CE1039,var(--red));border-color:rgba(255,255,255,.14);color:#fff;box-shadow:0 12px 26px -16px rgba(187,10,48,.9)}
+.btn-red:active{background:#A5092B}
+.btn-ghost:hover{border-color:rgba(255,255,255,.3)}
+.btn-kakao{border-color:rgba(254,229,0,.34);background:rgba(254,229,0,.075)}
+.btn-kakao:hover{border-color:rgba(254,229,0,.6);background:rgba(254,229,0,.11)}
+.btn-kakao:active{background:rgba(254,229,0,.16)}
+.btn-kakao .ico{opacity:1}
+.btn-sm{min-height:44px;padding:0 14px;font-size:13.5px;border-radius:10px}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row .btn{flex:1 1 auto}
+
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.hero-stats div{padding:14px 4px 14px 0}
+.hero-stats div+div{padding-left:16px;border-left:1px solid var(--line-soft)}
+.hero-stats dt{font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+.hero-stats dd{margin:2px 0 0;font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.hero-stats dd small{font-size:12px;color:var(--dim);font-weight:500;margin-left:3px;letter-spacing:0}
+
+/* ── 섹션 ────────────────────────────────────────────── */
+section{margin-top:58px;scroll-margin-top:16px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.sec-head h2{margin:0;font-size:clamp(21px,5vw,27px);letter-spacing:-.03em;font-weight:700;line-height:1.2}
+.sec-head .meta{font-size:12.5px;color:var(--mute);white-space:nowrap;padding-bottom:3px}
+.lede{margin:14px 0 0;font-size:14.5px;color:var(--dim);line-height:1.65;max-width:62ch}
+
+.card{
+  background:linear-gradient(180deg,rgba(24,29,35,.72),rgba(11,14,17,.86));
+  border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 30px 60px -46px #000;
+}
+.pad{padding:18px}
+
+/* ── 재고 ────────────────────────────────────────────── */
+.filters{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:7px;
+  border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+  font-size:13.5px;color:var(--dim);cursor:pointer;white-space:nowrap;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.chip b{font-weight:600;color:var(--mute);font-size:12.5px}
+.chip[aria-pressed="true"]{background:#F4F5F7;border-color:#F4F5F7;color:#0A0B0D}
+.chip[aria-pressed="true"] b{color:rgba(10,11,13,.62)}
+.search{position:relative;display:block}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--mute);pointer-events:none}
+.search input{padding-left:42px}
+
+input[type=text],input[type=tel],input[type=number],input[type=date],select,textarea{
+  width:100%;min-height:48px;padding:11px 14px;border-radius:11px;
+  background:#0A0C0F;border:1px solid rgba(255,255,255,.13);color:var(--text);
+  font:inherit;font-size:16px;line-height:1.4;appearance:none;
+}
+input::placeholder,textarea::placeholder{color:#6C727B}
+input:hover,select:hover,textarea:hover{border-color:rgba(255,255,255,.22)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(225,20,60,.7);box-shadow:0 0 0 3px rgba(187,10,48,.18)}
+select{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ADB3BC' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:18px;
+  padding-right:40px;
+}
+input[type=date]{min-height:48px}
+input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.75);cursor:pointer}
+textarea{min-height:104px;resize:vertical;line-height:1.6}
+
+.result-count{margin:14px 0 10px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.result-count b{color:var(--text);font-weight:600}
+
+.cars{display:grid;grid-template-columns:1fr;gap:8px;min-width:0}
+.car{
+  display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+  width:100%;text-align:left;padding:13px 14px;border-radius:12px;cursor:pointer;
+  background:rgba(255,255,255,.026);border:1px solid var(--line-soft);
+  transition:background .16s ease,border-color .16s ease,transform .12s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.car:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)}
+.car:active{transform:scale(.994)}
+.car[aria-pressed="true"]{border-color:rgba(225,20,60,.75);background:rgba(187,10,48,.10);box-shadow:0 0 0 1px rgba(225,20,60,.35) inset}
+.car .dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.5);box-shadow:0 0 0 3px rgba(0,0,0,.35)}
+.car-main{min-width:0;display:flex;flex-direction:column;gap:1px}
+.car-model{font-size:11.5px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.car-trim{font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.35;overflow-wrap:anywhere}
+.car-tags{font-size:12.5px;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.tag{padding:1px 7px;border-radius:5px;background:rgba(255,255,255,.055);color:var(--dim);font-size:11.5px;white-space:nowrap}
+.car-units{text-align:right;font-size:22px;font-weight:600;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.car-units small{display:block;font-size:10.5px;color:var(--mute);font-weight:500;letter-spacing:.02em;margin-top:3px}
+.empty{padding:28px 18px;text-align:center;color:var(--mute);font-size:14px;border:1px dashed var(--line);border-radius:12px}
+.more{
+  grid-column:1/-1;min-height:52px;border-radius:12px;cursor:pointer;
+  border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.02);
+  color:var(--dim);font-size:14px;transition:background .16s ease,border-color .16s ease;
+}
+.more:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.3)}
+
+.pick{margin-top:16px;padding:16px 18px;border-radius:14px;border:1px solid rgba(225,20,60,.45);background:linear-gradient(180deg,rgba(187,10,48,.16),rgba(187,10,48,.05));display:none}
+.pick.on{display:block}
+.pick .k{font-size:11.5px;letter-spacing:.1em;color:#F0A4B4;text-transform:uppercase}
+.pick .v{margin:4px 0 12px;font-size:16px;font-weight:600;line-height:1.4}
+
+/* ── 계산기 ──────────────────────────────────────────── */
+.calc{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px;align-items:start}
+.field{display:flex;flex-direction:column;gap:7px}
+.field>label,.field>span.lbl{font-size:13px;color:var(--dim);font-weight:500}
+.field .hint{font-size:12px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two>*{min-width:0}
+input,select,textarea{min-width:0;max-width:100%}
+.range-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.range-head output{font-size:15px;font-weight:600;color:var(--text)}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer;
+}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,.14))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:#F4F5F7;border:3px solid var(--red);box-shadow:0 4px 10px rgba(0,0,0,.6)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#F4F5F7;border:3px solid var(--red)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{
+  flex:1 1 64px;min-height:44px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:var(--dim);font-size:14px;font-weight:500;cursor:pointer;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.seg button[aria-pressed="true"]{background:#F4F5F7;color:#0A0B0D;border-color:#F4F5F7;font-weight:600}
+
+.quote-out{padding:20px;border-radius:var(--radius);border:1px solid var(--line);
+  background:
+    radial-gradient(110% 80% at 84% -10%, rgba(187,10,48,.22), transparent 62%),
+    linear-gradient(180deg,rgba(24,29,35,.9),rgba(10,13,16,.95));
+}
+.quote-out .k{font-size:12.5px;color:var(--dim)}
+.monthly{display:flex;align-items:baseline;gap:6px;margin:2px 0 4px}
+.monthly .v{font-size:clamp(38px,10vw,52px);font-weight:600;line-height:1;letter-spacing:-.01em}
+.monthly .u{font-size:16px;color:var(--dim)}
+.monthly-note{font-size:12.5px;color:var(--mute);margin-bottom:16px}
+.kv{display:flex;flex-direction:column;gap:0;margin:0;border-top:1px solid var(--line-soft)}
+.kv>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+.kv dt{color:var(--mute);flex:none}
+.kv dd{margin:0;color:var(--text);text-align:right;font-weight:500}
+.kv dd.em{color:#fff;font-weight:600}
+.fine{margin:14px 0 0;font-size:11.5px;line-height:1.6;color:#8A9099}
+
+/* ── 입력 폼 공통 ─────────────────────────────────────── */
+.form{display:grid;gap:12px;margin-top:18px}
+.summary{margin-top:16px;padding:16px;border-radius:12px;border:1px solid var(--line-soft);background:rgba(0,0,0,.28)}
+.summary .lbl{font-size:11.5px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.summary .lbl span{letter-spacing:0;text-transform:none;font-size:11.5px;color:#7F8790}
+.sumtext{
+  display:block;width:100%;min-height:60px;height:auto;padding:0;margin:0;
+  border:0;border-radius:0;background:transparent;resize:none;overflow:hidden;
+  font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12.5px;line-height:1.75;color:#E2E6EB;
+  -webkit-user-select:text;user-select:text;
+}
+.sumtext:focus{outline:none;box-shadow:none}
+.sumtext:focus-visible{outline:2px solid var(--red-bright);outline-offset:2px}
+.summary:empty{display:none}
+.send-line{margin:10px 0 0;font-size:12px;line-height:1.7;color:var(--mute)}
+.send-line a{color:var(--dim);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.22)}
+.status{min-height:20px;margin-top:10px;font-size:12.5px;color:#7ED9A7}
+.status.warn{color:#F0B45E}
+.counter{font-size:12px;color:var(--mute);text-align:right}
+
+/* ── 서비스 ──────────────────────────────────────────── */
+.svc{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+.svc .card{padding:18px}
+.svc h3{margin:0 0 4px;font-size:16px;letter-spacing:-.02em;font-weight:650}
+.svc p{margin:0 0 12px;font-size:13.5px;color:var(--dim);line-height:1.6}
+.svc .tel{font-size:19px;font-weight:600;letter-spacing:0;display:block;margin-bottom:10px;text-decoration:none}
+.svc .tel:hover{color:var(--red-bright)}
+
+/* ── 푸터 ────────────────────────────────────────────── */
+footer{margin-top:64px;padding:26px 0 30px;border-top:1px solid var(--line);color:var(--mute);font-size:12px;line-height:1.75}
+footer b{color:var(--dim);font-weight:600}
+footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.18)}
+footer p{margin:0 0 8px}
+
+/* ── 하단 고정 바 ─────────────────────────────────────── */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(7,8,10,.9);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+}
+.dock .inner{display:flex;gap:8px;max-width:560px;margin:0 auto}
+.dock .btn{flex:1;min-height:48px;font-size:13.5px;padding:0 8px;gap:6px}
+.dock .btn .ico{width:15px;height:15px}
+
+/* ── 시트(명함) ──────────────────────────────────────── */
+.sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sheet.on{display:flex}
+.sheet-box{
+  width:100%;max-width:560px;max-height:92vh;overflow:auto;
+  padding:18px 18px calc(20px + env(safe-area-inset-bottom));
+  border-radius:20px 20px 0 0;border:1px solid var(--line);border-bottom:none;
+  background:linear-gradient(180deg,#13171C,#0A0C0F);
+}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sheet-head h3{margin:0;font-size:16px;letter-spacing:-.02em}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;place-items:center;cursor:pointer}
+.x svg{width:16px;height:16px}
+.sheet-box img{border-radius:10px;border:1px solid var(--line)}
+.sheet .btn{margin-top:12px}
+
+@media (min-width:720px){
+  .cars{grid-template-columns:1fr 1fr}
+  .svc{grid-template-columns:1fr 1fr}
+  .hero-actions{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}
+  .hero-actions .wide{grid-column:auto}
+}
+@media (min-width:900px){
+  .hero-top{grid-template-columns:132px 1fr;gap:26px}
+  .portrait{width:132px;height:132px}
+  .hero-actions{max-width:620px}
+  .calc{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:22px}
+  .calc .quote-out{position:sticky;top:18px}
+}
+@media (min-width:1060px){
+  .cars{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="audi-rings" viewBox="0 0 200 62">
+    <g fill="none" stroke="currentColor" stroke-width="5">
+      <circle cx="31" cy="31" r="27"/><circle cx="77" cy="31" r="27"/>
+      <circle cx="123" cy="31" r="27"/><circle cx="169" cy="31" r="27"/>
+    </g>
+  </symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.7l1.4 3.8-2 1.4a12 12 0 0 0 5.6 5.6l1.4-2 3.8 1.4v2.7a2.6 2.6 0 0 1-2.8 2.6C10.6 18.4 5.6 13.4 4 6.3A2.6 2.6 0 0 1 6.6 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9.8L5 19.2V15.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 10h18M7 14.5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.4 5.6 1.9-5.6 1.9L12 17.6l-1.9-5.4L4.5 10.3l5.6-1.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-kakao" viewBox="0 0 24 24"><path d="M12 4c-4.4 0-8 2.8-8 6.3 0 2.2 1.4 4.1 3.6 5.3l-.9 3.3c-.1.4.3.6.6.4l3.9-2.6c.3 0 .5.1.8.1 4.4 0 8-2.8 8-6.3S16.4 4 12 4Z" fill="#FEE500"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="rings-mark" viewBox="0 0 200 62" aria-hidden="true"><use href="#audi-rings"/></svg>
+      <span><b>위본모터스</b> · 아우디 분당</span>
+    </div>
+    <span class="fresh"><span class="dot-live" aria-hidden="true"></span><span id="freshText">재고 확인 중</span></span>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <svg class="hero-rings" viewBox="0 0 200 62" aria-hidden="true"><use href="#audi-rings"/></svg>
+    <div class="hero-top">
+      <img class="portrait" src="profile.jpg" alt="기완성 팀장 프로필 사진" width="132" height="132">
+      <div>
+        <span class="grade">
+          <svg viewBox="0 0 200 62" aria-hidden="true"><use href="#audi-rings"/></svg>
+          Gold Grade
+        </span>
+        <h1>기완성 <span>팀장</span></h1>
+        <p class="dealer"><b>위본모터스(주)</b> 아우디 공식딜러 · 분당 전시장</p>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <span>경기도 성남시 분당구 새마을로 31 (서현동)</span>
+      <span>월–일 09:00–20:00</span>
+      <a href="https://maps.google.com/?cid=3502692692194114895" target="_blank" rel="noopener">오시는 길</a>
+      <a href="sms:01041707587">문자 010-4170-7587</a>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-red" href="tel:01041707587"><svg class="ico"><use href="#i-phone"/></svg>전화 상담</a>
+      <a class="btn btn-kakao" href="https://open.kakao.com/o/gMTRtX1i" target="_blank" rel="noopener"><svg class="ico"><use href="#i-kakao"/></svg>카톡 1:1 상담</a>
+      <button class="btn wide" type="button" id="openCard"><svg class="ico"><use href="#i-card"/></svg>e명함 · 연락처 저장</button>
+    </div>
+
+    <dl class="hero-stats">
+      <div><dt>즉시출고 가용재고</dt><dd class="num"><span id="statTotal">291</span><small>대</small></dd></div>
+      <div><dt>보유 차종</dt><dd class="num"><span id="statModels">11</span><small>종</small></dd></div>
+      <div><dt>재고 기준일</dt><dd class="num" style="font-size:19px" id="statDate">2026.12.18</dd></div>
+    </dl>
+  </header>
+
+  <!-- 재고 -->
+  <section id="stock">
+    <div class="sec-head">
+      <h2>즉시출고 재고</h2>
+      <span class="meta" id="stockMeta">2026-12-18 기준</span>
+    </div>
+    <p class="lede">분당 전시장에서 바로 출고 가능한 차량입니다. 트림과 색상을 고르시면 그 차량으로 견적·시승까지 이어집니다.</p>
+
+    <div class="filters">
+      <div class="chips" id="chips" role="group" aria-label="차종 선택"></div>
+      <label class="search">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="text" id="q" placeholder="차종·트림·색상 검색 (예: A6, 글레이셔, S-line)" autocomplete="off" inputmode="search" aria-label="재고 검색">
+      </label>
+    </div>
+
+    <div class="pick" id="pick" aria-live="polite">
+      <div class="k">선택한 차량</div>
+      <div class="v" id="pickText"></div>
+      <div class="btn-row">
+        <button class="btn btn-red btn-sm" type="button" id="pickQuote">이 차량으로 견적</button>
+        <button class="btn btn-sm" type="button" id="pickTrial">시승 신청</button>
+        <button class="btn btn-sm" type="button" id="pickClear">선택 해제</button>
+      </div>
+    </div>
+
+    <div class="result-count"><span id="rcount">—</span><span id="rext">가용재고 기준 · 실시간 변동</span></div>
+    <div class="cars" id="cars"></div>
+  </section>
+
+  <!-- 견적 -->
+  <section id="quote">
+    <div class="sec-head">
+      <h2>견적 · 금융 계산기</h2>
+      <span class="meta">예상치 · 상담 시 확정</span>
+    </div>
+    <p class="lede">차량가와 선수금, 할부기간, 금리를 조절하면 월 예상 납입금이 바로 계산됩니다.</p>
+
+    <div class="calc">
+      <div class="card pad">
+        <div class="form">
+          <div class="field">
+            <label for="qModel">차종 · 트림</label>
+            <select id="qModel"></select>
+          </div>
+          <div class="field">
+            <label for="qPrice">차량가 (원)</label>
+            <input type="text" id="qPrice" inputmode="numeric" value="86,900,000" aria-describedby="qPriceHint">
+            <span class="hint" id="qPriceHint">아우디 코리아 공식 소비자가격 기준 · 옵션·재고 조건에 따라 달라집니다</span>
+          </div>
+
+          <div class="field">
+            <div class="range-head"><span class="lbl">선수금</span><output id="qDownOut">20% · 17,380,000원</output></div>
+            <input type="range" id="qDown" min="0" max="50" step="5" value="20" aria-label="선수금 비율">
+          </div>
+
+          <div class="field">
+            <span class="lbl">할부기간</span>
+            <div class="seg" id="qTerm" role="group" aria-label="할부기간">
+              <button type="button" data-v="24" aria-pressed="false">24개월</button>
+              <button type="button" data-v="36" aria-pressed="false">36개월</button>
+              <button type="button" data-v="48" aria-pressed="false">48개월</button>
+              <button type="button" data-v="60" aria-pressed="true">60개월</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="range-head"><span class="lbl">연 금리</span><output id="qRateOut">5.9%</output></div>
+            <input type="range" id="qRate" min="3" max="12" step="0.1" value="5.9" aria-label="연 금리">
+            <span class="hint">금융사 심사 결과에 따라 달라집니다</span>
+          </div>
+        </div>
+
+        <div class="summary" id="qSummary">
+          <div class="lbl">상담용 요약 <span>길게 눌러 복사</span></div>
+          <textarea class="sumtext" id="qSummaryText" rows="4" readonly aria-label="상담용 요약"></textarea>
+        </div>
+        <div class="btn-row" style="margin-top:12px">
+          <a class="btn btn-red btn-sm" href="https://open.kakao.com/o/gMTRtX1i" target="_blank" rel="noopener"><svg class="ico"><use href="#i-kakao"/></svg>카톡으로 보내기</a>
+          <a class="btn btn-sm" href="tel:01041707587"><svg class="ico"><use href="#i-phone"/></svg>전화</a>
+          <button class="btn btn-sm" type="button" data-copy="qSummaryText">복사</button>
+        </div>
+        <p class="send-line">문자 <a id="qSms" href="sms:01041707587">010-4170-7587</a> · 메일 <a id="qMail" href="mailto:kws@webonmotors.com">kws@webonmotors.com</a></p>
+        <div class="status" id="qStatus" aria-live="polite"></div>
+      </div>
+
+      <div class="quote-out">
+        <div class="k">월 예상 납입금</div>
+        <div class="monthly"><span class="v num" id="qMonthly">—</span><span class="u">원</span></div>
+        <div class="monthly-note" id="qMonthlyNote">원리금균등 · 60개월</div>
+        <dl class="kv">
+          <div><dt>차량가</dt><dd class="em" id="rPrice">—</dd></div>
+          <div><dt>선수금</dt><dd id="rDown">—</dd></div>
+          <div><dt>할부원금</dt><dd id="rPrincipal">—</dd></div>
+          <div><dt>취득세 7%</dt><dd id="rTax">—</dd></div>
+          <div><dt>이자 합계</dt><dd id="rInterest">—</dd></div>
+          <div><dt>총 납입액 (취득세 포함)</dt><dd id="rTotal">—</dd></div>
+          <div><dt>초기 비용 (선수금+취득세)</dt><dd id="rInitial">—</dd></div>
+        </dl>
+        <p class="fine">취득세는 지방세법 기준 7%로 계산했습니다. 공채 할인, 번호판·탁송료, 보험료, 전기차 감면은 반영되지 않았습니다. 실제 금리와 월 납입금은 금융사 심사와 계약 조건에 따라 달라집니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 시세 · 대차 -->
+  <section id="trade">
+    <div class="sec-head">
+      <h2>내 차 시세 · 대차 상담</h2>
+      <span class="meta">무료 감정</span>
+    </div>
+    <p class="lede">타시던 차량 정보를 적어 보내주시면 시세와 대차 조건을 정리해 연락드립니다.</p>
+
+    <div class="card pad" style="margin-top:18px">
+      <div class="form">
+        <div class="two">
+          <div class="field">
+            <label for="tPlate">차량번호</label>
+            <input type="text" id="tPlate" placeholder="예) 12가 3456" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="tYear">연식</label>
+            <input type="text" id="tYear" placeholder="예) 2019" inputmode="numeric" autocomplete="off">
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="tModel">차종</label>
+            <input type="text" id="tModel" placeholder="예) 그랜저 IG / K5" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="tKm">주행거리 (km)</label>
+            <input type="text" id="tKm" placeholder="예) 82,000" inputmode="numeric" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="tWant">관심 차종 (선택)</label>
+          <select id="tWant"></select>
+        </div>
+      </div>
+
+      <div class="summary" id="tSummary">
+        <div class="lbl">상담용 요약 <span>길게 눌러 복사</span></div>
+        <textarea class="sumtext" id="tSummaryText" rows="4" readonly aria-label="상담용 요약"></textarea>
+      </div>
+      <div class="btn-row" style="margin-top:12px">
+        <a class="btn btn-red btn-sm" href="https://open.kakao.com/o/gMTRtX1i" target="_blank" rel="noopener"><svg class="ico"><use href="#i-kakao"/></svg>카톡으로 보내기</a>
+        <a class="btn btn-sm" href="tel:01041707587"><svg class="ico"><use href="#i-phone"/></svg>전화</a>
+        <button class="btn btn-sm" type="button" data-copy="tSummaryText">복사</button>
+      </div>
+      <p class="send-line">문자 <a id="tSms" href="sms:01041707587">010-4170-7587</a> · 메일 <a id="tMail" href="mailto:kws@webonmotors.com">kws@webonmotors.com</a></p>
+      <div class="status" id="tStatus" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 시승 -->
+  <section id="trial">
+    <div class="sec-head">
+      <h2>시승 신청</h2>
+      <span class="meta">분당 전시장 · 당일 가능</span>
+    </div>
+    <p class="lede">희망 차종과 시간을 남겨 주시면 시승 차량과 시간을 확인해 연락드립니다.</p>
+
+    <div class="card pad" style="margin-top:18px">
+      <div class="form">
+        <div class="field">
+          <label for="sCar">희망 차종</label>
+          <select id="sCar"></select>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="sDate">희망 날짜</label>
+            <input type="date" id="sDate">
+          </div>
+          <div class="field">
+            <label for="sTime">희망 시간</label>
+            <select id="sTime"></select>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="sName">성함</label>
+            <input type="text" id="sName" placeholder="성함" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="sTel">연락처</label>
+            <input type="tel" id="sTel" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel">
+          </div>
+        </div>
+      </div>
+
+      <div class="summary" id="sSummary">
+        <div class="lbl">신청 내용 <span>길게 눌러 복사</span></div>
+        <textarea class="sumtext" id="sSummaryText" rows="5" readonly aria-label="신청 내용"></textarea>
+      </div>
+      <div class="btn-row" style="margin-top:12px">
+        <a class="btn btn-red btn-sm" href="https://open.kakao.com/o/gMTRtX1i" target="_blank" rel="noopener"><svg class="ico"><use href="#i-kakao"/></svg>카톡으로 신청</a>
+        <a class="btn btn-sm" href="tel:01041707587"><svg class="ico"><use href="#i-phone"/></svg>전화</a>
+        <button class="btn btn-sm" type="button" data-copy="sSummaryText">복사</button>
+      </div>
+      <p class="send-line">문자 <a id="sSms" href="sms:01041707587">010-4170-7587</a> · 메일 <a id="sMail" href="mailto:kws@webonmotors.com">kws@webonmotors.com</a></p>
+      <div class="status" id="sStatus" aria-live="polite">카톡이나 문자로 보내주시면 확인 후 연락드립니다.</div>
+    </div>
+  </section>
+
+  <!-- 상담노트 -->
+  <section id="note">
+    <div class="sec-head">
+      <h2>고객 상담노트</h2>
+      <span class="meta">1:1 상담</span>
+    </div>
+    <p class="lede">문의 내용을 적어 두시면 그대로 정리되어 문자·메일로 전달됩니다.</p>
+
+    <div class="card pad" style="margin-top:18px">
+      <div class="form">
+        <div class="field">
+          <label for="nText">문의 내용</label>
+          <textarea id="nText" maxlength="600" placeholder="예) A6 45 TFSI 견적과 12월 출고 가능 여부가 궁금합니다. 주말 방문 예정입니다."></textarea>
+          <div class="counter"><span id="nCount">0</span> / 600</div>
+        </div>
+      </div>
+
+      <div class="summary" id="nSummary">
+        <div class="lbl">전달 내용 <span>길게 눌러 복사</span></div>
+        <textarea class="sumtext" id="nSummaryText" rows="4" readonly aria-label="전달 내용"></textarea>
+      </div>
+      <div class="btn-row" style="margin-top:12px">
+        <a class="btn btn-red btn-sm" href="https://open.kakao.com/o/gMTRtX1i" target="_blank" rel="noopener"><svg class="ico"><use href="#i-kakao"/></svg>카톡으로 보내기</a>
+        <a class="btn btn-sm" href="tel:01041707587"><svg class="ico"><use href="#i-phone"/></svg>전화</a>
+        <button class="btn btn-sm" type="button" data-copy="nSummaryText">복사</button>
+      </div>
+      <p class="send-line">문자 <a id="nSms" href="sms:01041707587">010-4170-7587</a> · 메일 <a id="nMail" href="mailto:kws@webonmotors.com">kws@webonmotors.com</a></p>
+      <div class="status" id="nStatus" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 서비스 -->
+  <section id="service">
+    <div class="sec-head">
+      <h2>서비스 · 점검 예약</h2>
+      <span class="meta">출고 고객 1:1 케어</span>
+    </div>
+    <p class="lede">엔진오일·타이어·브레이크 점검, 보증·리콜 확인, 픽업 &amp; 딜리버리까지 연결해 드립니다. 출고 고객은 차량번호와 함께 연락 주세요.</p>
+
+    <div class="svc">
+      <div class="card">
+        <h3>위본모터스 아우디 분당 서비스센터</h3>
+        <p>전시장과 같은 건물 · 경기도 성남시 분당구 새마을로 31<br>평일 09:00–18:00 (화·목 20:00까지) · 주말 휴무</p>
+        <a class="tel num" href="tel:0317158255">031-715-8255</a>
+        <div class="btn-row">
+          <a class="btn btn-sm" href="tel:0317158255">전화 예약</a>
+          <a class="btn btn-sm btn-kakao" href="https://open.kakao.com/o/gMTRtX1i" target="_blank" rel="noopener"><svg class="ico"><use href="#i-kakao"/></svg>카톡 문의</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>아우디 공식 서비스 예약</h3>
+        <p>아우디 코리아 공식 예약 시스템에서 원하는 센터와 시간을 직접 고르실 수 있습니다.</p>
+        <div class="btn-row">
+          <a class="btn btn-sm" href="https://www.audikoreaevent.co.kr/app/rsvt/applyServiceReservation.do" target="_blank" rel="noopener">온라인 예약</a>
+          <a class="btn btn-sm" href="https://www.audi.co.kr/ko/tools/dealer-search/" target="_blank" rel="noopener">센터 찾기</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>기완성 팀장 1:1 케어</h3>
+        <p>출고 후에도 궁금한 점은 팀장에게 바로 연락 주세요. 정비 일정과 대차까지 함께 챙기겠습니다.</p>
+        <a class="tel num" href="tel:01041707587">010-4170-7587</a>
+        <div class="btn-row">
+          <a class="btn btn-sm btn-kakao" href="https://open.kakao.com/o/gMTRtX1i" target="_blank" rel="noopener"><svg class="ico"><use href="#i-kakao"/></svg>카톡 1:1</a>
+          <a class="btn btn-sm" href="tel:01041707587">전화</a>
+          <a class="btn btn-sm" href="sms:01041707587?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%A0%90%EA%B2%80%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">문자</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>전시장 대표 번호</h3>
+        <p>위본모터스 아우디 분당 전시장 · 월–일 09:00–20:00</p>
+        <a class="tel num" href="tel:0317430000">031-743-0000</a>
+        <div class="btn-row">
+          <a class="btn btn-sm" href="tel:0317430000">전화</a>
+          <a class="btn btn-sm" href="https://maps.google.com/?cid=3502692692194114895" target="_blank" rel="noopener">오시는 길</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>위본모터스(주)</b> · 아우디 공식딜러 (Gold Grade)<br>
+    13572 경기도 성남시 분당구 새마을로 31 · 대표전화 031-743-0000<br>
+    영업 <b>기완성 팀장</b> · 010-4170-7587 · <a href="mailto:kws@webonmotors.com">kws@webonmotors.com</a> · <a href="https://www.webonmotors.co.kr" target="_blank" rel="noopener">www.webonmotors.co.kr</a></p>
+    <p>표시된 가격은 아우디 코리아 공식 소비자가격을 기준으로 한 예상치이며, 실제 계약 조건과 재고는 상담 시 확정됩니다. 재고는 매일 갱신되며 실시간으로 변동될 수 있습니다.</p>
+  </footer>
+</div>
+
+<nav class="dock" aria-label="빠른 상담">
+  <div class="inner">
+    <a class="btn btn-red" href="tel:01041707587"><svg class="ico"><use href="#i-phone"/></svg>전화</a>
+    <a class="btn btn-kakao" href="https://open.kakao.com/o/gMTRtX1i" target="_blank" rel="noopener"><svg class="ico"><use href="#i-kakao"/></svg>카톡</a>
+    <button class="btn" type="button" id="dockQuote"><svg class="ico"><use href="#i-spark"/></svg>견적</button>
+  </div>
+</nav>
+
+<div class="sheet" id="cardSheet" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+  <div class="sheet-box">
+    <div class="sheet-head">
+      <h3 id="cardTitle">기완성 팀장 e명함</h3>
+      <button class="x" type="button" id="closeCard" aria-label="닫기"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <img src="card.jpg" alt="위본모터스 아우디 분당 전시장 기완성 팀장 명함" width="1280" height="781">
+    <a class="btn btn-red" id="vcf" href="#" download="위본모터스_기완성_팀장.vcf">연락처 파일(.vcf) 저장</a>
+    <p class="fine">연락처 파일을 열면 휴대폰 주소록에 기완성 팀장이 저장됩니다. 명함 사진은 길게 눌러 저장하실 수 있습니다.</p>
+  </div>
+</div>
+
+<script src="stock.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ── 기준 정보 ─────────────────────────────────────── */
+  var TEL = "01041707587";
+  var TEL_DISP = "010-4170-7587";
+  var MAIL = "kws@webonmotors.com";
+  var PLACE = "위본모터스 아우디 분당 전시장 (성남시 분당구 새마을로 31)";
+
+  var STOCK = window.AUDI_STOCK || {asOf:"", total:0, models:[]};
+
+  /* 공식 소비자가격(부가세 포함) 기준 — 견적 계산기 기본값 */
+  var PRICES = [
+    {m:"A3",  t:"40 TFSI Premium",                    p:52100000},
+    {m:"A3",  t:"40 TFSI quattro Premium",            p:55100000},
+    {m:"A5",  t:"40 TFSI Advanced",                   p:59900000},
+    {m:"A5",  t:"40 TFSI S-line",                     p:65900000},
+    {m:"A6",  t:"40 TFSI Comfort",                    p:66300000},
+    {m:"A6",  t:"40 TFSI Advanced",                   p:68800000},
+    {m:"A6",  t:"40 TFSI S-line",                     p:73300000},
+    {m:"A6",  t:"40 TDI quattro S-line",              p:83200000},
+    {m:"A6",  t:"45 TFSI quattro S-line",             p:86900000},
+    {m:"A6",  t:"55 TFSI quattro S-line",             p:98900000},
+    {m:"A6 e-tron", t:"performance S-line+",          p:113900000},
+    {m:"A8",  t:"55 TFSI LWB quattro Premium",        p:168300000},
+    {m:"Q3",  t:"TFSI quattro Advanced",              p:61900000},
+    {m:"Q3",  t:"TFSI quattro S-line",                p:64900000},
+    {m:"Q5",  t:"40 TFSI quattro Advanced",           p:69900000},
+    {m:"Q5",  t:"40 TFSI quattro S-line",             p:77900000},
+    {m:"Q5",  t:"45 TFSI quattro S-line",             p:85900000},
+    {m:"Q5",  t:"Sportback 40 TFSI quattro Advanced", p:72900000},
+    {m:"Q5",  t:"Sportback 40 TFSI quattro S-line",   p:80900000},
+    {m:"Q6 e-tron", t:"performance S-line",           p:95800000},
+    {m:"Q7",  t:"50 TDI quattro",                     p:118000000},
+    {m:"Q7",  t:"55 TFSI quattro Premium",            p:126400000},
+    {m:"Q8",  t:"50 TDI quattro",                     p:122500000},
+    {m:"Q8",  t:"55 TFSI quattro Premium",            p:132500000},
+    {m:"RSQ8", t:"performance",                       p:198800000}
+  ];
+
+  /* ── 작은 도구들 ───────────────────────────────────── */
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function num(n){ return Number(n).toLocaleString("ko-KR"); }
+  function won(n){ return num(Math.round(n)) + "원"; }
+  function man(n){
+    var v = Math.round(n / 10000);
+    return v.toLocaleString("ko-KR") + "만원";
+  }
+  function digits(s){ return String(s || "").replace(/[^0-9]/g, ""); }
+  function comma(s){
+    var d = digits(s);
+    return d ? Number(d).toLocaleString("ko-KR") : "";
+  }
+  function dateKo(iso){
+    if (!iso) return "";
+    var p = iso.split("-");
+    if (p.length !== 3) return iso;
+    return p[0] + "." + p[1] + "." + p[2];
+  }
+  var statusTimers = {};
+  function say(id, msg, warn){
+    var n = $(id);
+    if (!n) return;
+    n.textContent = msg;
+    n.className = "status" + (warn ? " warn" : "");
+    clearTimeout(statusTimers[id]);
+    if (msg) statusTimers[id] = setTimeout(function(){
+      n.textContent = "";
+    }, 6000);
+  }
+  function copyText(text, cb){
+    if (!text) { cb(false); return; }
+    var ok = false;
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly","");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch(e) { ok = false; }
+    cb(ok);
+  }
+  function autosize(ta){
+    if (!ta) return;
+    ta.style.height = "auto";
+    ta.style.height = Math.max(ta.scrollHeight, 24) + "px";
+  }
+  function setSummary(id, text){
+    var ta = $(id);
+    if (!ta) return;
+    var box = ta.parentNode;
+    if (box && box.className === "summary") box.style.display = text ? "" : "none";
+    ta.value = text || "";
+    autosize(ta);
+  }
+  function setLink(id, sms, subject, body){
+    var a = $(id);
+    if (!a) return;
+    if (a.tagName === "A" && a.getAttribute("href") && a.getAttribute("href").indexOf("mailto:") === 0) {
+      var q = [];
+      if (subject) q.push("subject=" + encodeURIComponent(subject));
+      if (body) q.push("body=" + encodeURIComponent(body));
+      a.href = "mailto:" + MAIL + (q.length ? "?" + q.join("&") : "");
+    } else {
+      a.href = "sms:" + TEL + (body ? "?body=" + encodeURIComponent(body) : "");
+    }
+  }
+  function clearLinks(ids){
+    ids.forEach(function(id){
+      var a = $(id);
+      if (!a) return;
+      a.setAttribute("href", a.getAttribute("href").indexOf("mailto:") === 0 ? "mailto:" + MAIL : "sms:" + TEL);
+    });
+  }
+  function store(key, val){ try { sessionStorage.setItem("ab." + key, val); } catch(e){} }
+  function load(key){ try { return sessionStorage.getItem("ab." + key) || ""; } catch(e){ return ""; } }
+
+  /* ── e명함(.vcf) ───────────────────────────────────── */
+  (function vcard(){
+    var lines = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:기완성;;;;",
+      "FN:기완성",
+      "ORG:위본모터스(주) 아우디 공식딜러;분당 전시장",
+      "TITLE:팀장",
+      "TEL;TYPE=CELL:+821041707587",
+      "TEL;TYPE=WORK:+82317430000",
+      "EMAIL;TYPE=WORK:" + MAIL,
+      "URL:https://www.webonmotors.co.kr",
+      "ADR;TYPE=WORK:;;경기도 성남시 분당구 새마을로 31;성남시;경기도;13572;대한민국",
+      "NOTE:아우디 Gold Grade · 분당 전시장",
+      "END:VCARD",
+      ""
+    ];
+    try {
+      var blob = new Blob([lines.join("\r\n")], {type:"text/vcard;charset=utf-8"});
+      $("vcf").href = URL.createObjectURL(blob);
+    } catch(e) {
+      $("vcf").href = "data:text/vcard;charset=utf-8," + encodeURIComponent(lines.join("\r\n"));
+    }
+  })();
+
+  var sheet = $("cardSheet");
+  function openSheet(){ sheet.classList.add("on"); sheet.setAttribute("aria-hidden","false"); }
+  function closeSheet(){ sheet.classList.remove("on"); sheet.setAttribute("aria-hidden","true"); }
+  $("openCard").addEventListener("click", openSheet);
+  $("closeCard").addEventListener("click", closeSheet);
+  sheet.addEventListener("click", function(e){ if (e.target === sheet) closeSheet(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sheet.classList.contains("on")) closeSheet(); });
+  sheet.setAttribute("aria-hidden","true");
+
+  /* ── 재고 ──────────────────────────────────────────── */
+  var state = { model:"all", q:"", pick:null, limit:12 };
+
+  $("statTotal").textContent = num(STOCK.total || 0);
+  $("statModels").textContent = num((STOCK.models || []).length);
+  $("statDate").textContent = dateKo(STOCK.asOf) || "—";
+  $("stockMeta").textContent = (STOCK.asOf ? STOCK.asOf + " 기준 · " : "") + "가용 " + num(STOCK.total) + "대";
+  $("freshText").textContent = STOCK.asOf ? "재고 " + dateKo(STOCK.asOf) + " 기준" : "재고 확인 필요";
+
+  function renderChips(){
+    var box = $("chips");
+    box.textContent = "";
+    var all = el("button","chip");
+    all.type = "button";
+    all.setAttribute("aria-pressed", state.model === "all" ? "true" : "false");
+    all.appendChild(document.createTextNode("전체 "));
+    all.appendChild(el("b", null, num(STOCK.total)));
+    all.addEventListener("click", function(){ state.model = "all"; state.limit = 12; renderChips(); renderCars(); });
+    box.appendChild(all);
+
+    (STOCK.models || []).forEach(function(m){
+      var b = el("button","chip");
+      b.type = "button";
+      b.setAttribute("aria-pressed", state.model === m.name ? "true" : "false");
+      b.appendChild(document.createTextNode(m.name + " "));
+      b.appendChild(el("b", null, num(m.units)));
+      b.addEventListener("click", function(){ state.model = m.name; state.limit = 12; renderChips(); renderCars(); });
+      box.appendChild(b);
+    });
+  }
+
+  function visibleRows(){
+    var out = [];
+    (STOCK.models || []).forEach(function(m){
+      if (state.model !== "all" && state.model !== m.name) return;
+      m.rows.forEach(function(r){
+        if (state.q) {
+          var hay = (m.name + " " + r.trim + " " + r.ext + " " + r.int + " " + r.year).toLowerCase();
+          if (hay.indexOf(state.q) === -1) return;
+        }
+        out.push({model:m.name, row:r});
+      });
+    });
+    return out;
+  }
+
+  function rowKey(model, r){ return model + "|" + r.trim + "|" + r.ext + "|" + r.int + "|" + r.year; }
+
+  function renderCars(){
+    var list = visibleRows();
+    var box = $("cars");
+    box.textContent = "";
+    var units = list.reduce(function(s,x){ return s + x.row.units; }, 0);
+    var shown = list.slice(0, state.limit);
+    $("rcount").innerHTML = "<b>" + num(list.length) + "</b>개 사양 · <b>" + num(units) + "</b>대";
+
+    if (!list.length) {
+      var e = el("div","empty","조건에 맞는 재고가 없습니다. 다른 차종으로 보시거나 팀장에게 문의해 주세요.");
+      e.style.gridColumn = "1 / -1";
+      box.appendChild(e);
+      return;
+    }
+
+    shown.forEach(function(item){
+      var m = item.model, r = item.row;
+      var b = el("button","car");
+      b.type = "button";
+      var key = rowKey(m, r);
+      b.setAttribute("aria-pressed", state.pick && state.pick.key === key ? "true" : "false");
+      b.setAttribute("aria-label", m + " " + r.trim + ", " + r.ext + " " + r.int + ", " + r.units + "대");
+
+      var dot = el("span","dot");
+      dot.style.background = (r.ext || "").indexOf("/") > -1
+        ? "linear-gradient(90deg," + r.hex + " 0 58%, #0B0C0E 58% 100%)"
+        : (r.hex || "#8A8C8C");
+      b.appendChild(dot);
+
+      var main = el("span","car-main");
+      main.appendChild(el("span","car-model", m));
+      main.appendChild(el("span","car-trim", r.trim));
+      var tags = el("span","car-tags");
+      tags.appendChild(el("span","tag", r.ext));
+      tags.appendChild(el("span","tag", r.int));
+      var yr = String(r.year || "");
+      if (yr) tags.appendChild(el("span","tag", yr + "년형"));
+      main.appendChild(tags);
+      b.appendChild(main);
+
+      var u = el("span","car-units num");
+      u.textContent = String(r.units);
+      u.appendChild(el("small", null, "대"));
+      b.appendChild(u);
+
+      b.addEventListener("click", function(){ pickVehicle(m, r, key); });
+      box.appendChild(b);
+    });
+
+    if (list.length > shown.length) {
+      var left = list.length - shown.length;
+      var more = el("button","more","더 보기 · " + num(left) + "개 사양 남음");
+      more.type = "button";
+      more.addEventListener("click", function(){
+        state.limit += 24;
+        renderCars();
+      });
+      box.appendChild(more);
+    }
+  }
+
+  function findEntry(model, trim){
+    var exact = null, first = null;
+    PRICES.forEach(function(p){
+      if (p.m !== model) return;
+      if (first === null) first = p;
+      if (p.t === trim) exact = p;
+    });
+    return exact || first;
+  }
+
+  function pickVehicle(model, r, key){
+    var entry = findEntry(model, r.trim);
+    state.pick = {model:model, row:r, key:key, entry:entry};
+    $("pickText").textContent = model + " " + r.trim + " · " + r.ext + " / " + r.int + " · " + r.units + "대";
+    $("pick").classList.add("on");
+
+    // 시승 신청 차종에도 반영
+    var sCar = $("sCar");
+    var opt = model + " · " + r.trim + " · " + r.ext;
+    for (var i = 0; i < sCar.options.length; i++){
+      if (sCar.options[i].value === opt) { sCar.selectedIndex = i; break; }
+    }
+    renderCars();
+    renderTrial();
+
+    if (entry) {
+      $("qModel").value = entry.m + "|" + entry.t;
+      quote.price = entry.p;
+      $("qPrice").value = comma(entry.p);
+      updateQuote();
+      state.pick.exact = (entry.t === r.trim);
+    }
+  }
+
+  $("q").addEventListener("input", function(e){
+    state.q = e.target.value.trim().toLowerCase();
+    state.limit = 12;
+    renderCars();
+  });
+  $("pickClear").addEventListener("click", function(){
+    state.pick = null;
+    $("pick").classList.remove("on");
+    renderCars();
+  });
+  $("pickQuote").addEventListener("click", function(){
+    $("quote").scrollIntoView({behavior:"smooth", block:"start"});
+    if (!state.pick) return;
+    var t = state.pick.model + " " + state.pick.row.trim;
+    say("qStatus", state.pick.exact
+      ? t + " 기준으로 채웠습니다."
+      : t + " 는 옵션·세제 조건에 따라 차량가가 달라집니다. 아래 금액은 참고 예상치입니다.", !state.pick.exact);
+  });
+  $("pickTrial").addEventListener("click", function(){
+    $("trial").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  $("dockQuote").addEventListener("click", function(){
+    $("quote").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  /* ── 견적 계산기 ───────────────────────────────────── */
+  var quote = {price:86900000, down:20, term:60, rate:5.9};
+
+  function fillModelSelect(){
+    var sel = $("qModel");
+    sel.textContent = "";
+    var groups = {};
+    PRICES.forEach(function(p){
+      (groups[p.m] = groups[p.m] || []).push(p);
+    });
+    Object.keys(groups).forEach(function(m){
+      var og = document.createElement("optgroup");
+      og.label = m;
+      groups[m].forEach(function(p){
+        var o = document.createElement("option");
+        o.value = p.m + "|" + p.t;
+        o.textContent = p.t + " · " + man(p.p);
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+    });
+    sel.value = "A6|45 TFSI quattro S-line";
+  }
+
+  function computeQuote(){
+    var price = Math.max(quote.price, 0);
+    var down = Math.round(price * quote.down / 100);
+    var principal = Math.max(price - down, 0);
+    var tax = Math.round(price * 0.07);
+    var r = quote.rate / 100 / 12;
+    var n = quote.term;
+    var monthly = r === 0 ? principal / n : principal * r / (1 - Math.pow(1 + r, -n));
+    monthly = Math.round(monthly);
+    var total = monthly * n;
+    return {
+      price:price, down:down, principal:principal, tax:tax,
+      monthly:monthly, interest:total - principal, total:total + tax,
+      initial:down + tax, term:n, rate:quote.rate
+    };
+  }
+
+  function quoteSummary(q){
+    var modelName = $("qModel").selectedOptions.length ? $("qModel").selectedOptions[0].textContent.split(" · ")[0] : "";
+    var label = $("qModel").value ? $("qModel").value.split("|").join(" ") : modelName;
+    return [
+      "[아우디 견적 상담]",
+      "· 차종: " + label,
+      "· 차량가: " + won(q.price),
+      "· 선수금: " + quote.down + "% (" + won(q.down) + ")",
+      "· 할부: " + q.term + "개월 / 연 " + q.rate + "%",
+      "· 월 예상 납입금: 약 " + won(q.monthly) + " (원리금균등)",
+      "· 취득세 7%: " + won(q.tax) + " 별도",
+      "· 이자 합계: " + won(q.interest),
+      "· 총 납입액: " + won(q.total),
+      "· 초기 비용: " + won(q.initial) + " (선수금+취득세)",
+      "",
+      "위본모터스 아우디 분당 · 기완성 팀장 " + TEL_DISP,
+      "※ 실제 조건은 금융사 심사와 계약 조건에 따라 달라집니다."
+    ].join("\n");
+  }
+
+  function updateQuote(){
+    var q = computeQuote();
+    $("qMonthly").textContent = num(q.monthly);
+    $("qMonthlyNote").textContent = "원리금균등 · " + q.term + "개월 · 선수금 " + quote.down + "%";
+    $("rPrice").textContent = won(q.price);
+    $("rDown").textContent = quote.down + "% · " + won(q.down);
+    $("rPrincipal").textContent = won(q.principal);
+    $("rTax").textContent = won(q.tax);
+    $("rInterest").textContent = won(q.interest);
+    $("rTotal").textContent = won(q.total);
+    $("rInitial").textContent = won(q.initial);
+    $("qDownOut").textContent = quote.down + "% · " + won(q.down);
+    $("qRateOut").textContent = quote.rate.toFixed(1) + "%";
+
+    var text = quoteSummary(q);
+    setSummary("qSummaryText", text);
+    setLink("qSms", true, null, text);
+    setLink("qMail", false, "아우디 견적 상담 신청", text);
+  }
+
+  $("qModel").addEventListener("change", function(e){
+    var parts = e.target.value.split("|");
+    var p = null;
+    PRICES.forEach(function(x){ if (x.m === parts[0] && x.t === parts[1]) p = x; });
+    if (p) { quote.price = p.p; $("qPrice").value = comma(p.p); }
+    store("qModel", e.target.value);
+    updateQuote();
+  });
+
+  $("qPrice").addEventListener("input", function(e){
+    var caretEnd = e.target.selectionStart === e.target.value.length;
+    e.target.value = comma(e.target.value);
+    if (!caretEnd) { try { e.target.setSelectionRange(e.target.value.length, e.target.value.length); } catch(err){} }
+    quote.price = Number(digits(e.target.value)) || 0;
+    updateQuote();
+    store("qPrice", String(quote.price));
+  });
+
+  $("qDown").addEventListener("input", function(e){
+    quote.down = Number(e.target.value);
+    updateQuote();
+    store("qDown", String(quote.down));
+  });
+  $("qRate").addEventListener("input", function(e){
+    quote.rate = Number(e.target.value);
+    updateQuote();
+    store("qRate", String(quote.rate));
+  });
+  Array.prototype.forEach.call($("qTerm").querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){
+      quote.term = Number(b.getAttribute("data-v"));
+      Array.prototype.forEach.call($("qTerm").querySelectorAll("button"), function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      updateQuote();
+      store("qTerm", String(quote.term));
+    });
+  });
+
+  /* ── 시세 · 대차 ───────────────────────────────────── */
+  function wantOptions(){
+    var sel = $("tWant");
+    sel.textContent = "";
+    var o0 = document.createElement("option");
+    o0.value = "";
+    o0.textContent = "관심 차종 선택 (선택 사항)";
+    sel.appendChild(o0);
+    PRICES.forEach(function(p){
+      var o = document.createElement("option");
+      o.value = p.m + " · " + p.t;
+      o.textContent = p.m + " · " + p.t;
+      sel.appendChild(o);
+    });
+  }
+
+  function tradeSummary(){
+    var plate = $("tPlate").value.trim();
+    var model = $("tModel").value.trim();
+    var year = $("tYear").value.trim();
+    var km = $("tKm").value.trim();
+    var want = $("tWant").value;
+    if (!plate && !model && !year && !km) return null;
+    var lines = ["[내 차 시세 · 대차 상담]"];
+    if (plate) lines.push("· 차량번호: " + plate);
+    if (model) lines.push("· 차종: " + model);
+    if (year) lines.push("· 연식: " + year + "년");
+    if (km) lines.push("· 주행거리: " + comma(km) + "km");
+    if (want) lines.push("· 관심 차종: " + want);
+    lines.push("· 문의: 시세 감정과 대차 조건 상담을 원합니다.");
+    lines.push("");
+    lines.push("위본모터스 아우디 분당 · 기완성 팀장 " + TEL_DISP);
+    return lines.join("\n");
+  }
+
+  function renderTrade(){
+    var text = tradeSummary();
+    setSummary("tSummaryText", text);
+    if (text) {
+      setLink("tSms", true, null, text);
+      setLink("tMail", false, "내 차 시세 · 대차 상담", text);
+    } else {
+      clearLinks(["tSms","tMail"]);
+    }
+    ["tPlate","tModel","tYear","tKm"].forEach(function(id){ store(id, $(id).value); });
+    store("tWant", $("tWant").value);
+  }
+  ["tPlate","tModel","tYear","tKm"].forEach(function(id){
+    $(id).addEventListener("input", renderTrade);
+  });
+  $("tKm").addEventListener("input", function(e){ e.target.value = comma(e.target.value); });
+  $("tWant").addEventListener("change", renderTrade);
+
+  /* ── 시승 신청 ─────────────────────────────────────── */
+  function trialOptions(){
+    var sel = $("sCar");
+    sel.textContent = "";
+    var o0 = document.createElement("option");
+    o0.value = "차종 미정 · 상담 후 결정";
+    o0.textContent = "차종 미정 · 상담 후 결정";
+    sel.appendChild(o0);
+    (STOCK.models || []).forEach(function(m){
+      var og = document.createElement("optgroup");
+      og.label = m.name + " (" + m.units + "대)";
+      m.rows.forEach(function(r){
+        var o = document.createElement("option");
+        o.value = m.name + " · " + r.trim + " · " + r.ext;
+        o.textContent = r.trim + " · " + r.ext;
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+    });
+
+    var t = $("sTime");
+    t.textContent = "";
+    ["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","시간 협의"].forEach(function(v){
+      var o = document.createElement("option");
+      o.value = v; o.textContent = v;
+      if (v === "14:00") o.selected = true;
+      t.appendChild(o);
+    });
+
+    var d = $("sDate");
+    var today = new Date();
+    var iso = today.getFullYear() + "-" + String(today.getMonth()+1).padStart(2,"0") + "-" + String(today.getDate()).padStart(2,"0");
+    d.min = iso;
+  }
+
+  function trialSummary(){
+    var car = $("sCar").value;
+    var date = $("sDate").value;
+    var time = $("sTime").value;
+    var name = $("sName").value.trim();
+    var tel = $("sTel").value.trim();
+    if (!date && !name && !tel) return null;
+    var lines = ["[시승 신청]"];
+    lines.push("· 희망 차종: " + car);
+    lines.push("· 희망 일시: " + (date ? date.replace(/-/g,".") : "날짜 협의") + " " + time);
+    lines.push("· 성함: " + (name || "미기재"));
+    lines.push("· 연락처: " + (tel || "미기재"));
+    lines.push("· 장소: " + PLACE);
+    lines.push("");
+    lines.push("위본모터스 아우디 분당 · 기완성 팀장 " + TEL_DISP);
+    return lines.join("\n");
+  }
+
+  function renderTrial(){
+    var text = trialSummary();
+    setSummary("sSummaryText", text);
+    if (text) {
+      setLink("sSms", true, null, text);
+      setLink("sMail", false, "시승 신청 · " + ($("sName").value.trim() || "고객"), text);
+    } else {
+      clearLinks(["sSms","sMail"]);
+    }
+    ["sCar","sDate","sTime","sName","sTel"].forEach(function(id){ store(id, $(id).value); });
+  }
+  ["sDate","sName","sTel"].forEach(function(id){ $(id).addEventListener("input", renderTrial); });
+  ["sCar","sTime"].forEach(function(id){ $(id).addEventListener("change", renderTrial); });
+
+  /* ── 상담노트 ──────────────────────────────────────── */
+  function noteSummary(){
+    var t = $("nText").value.trim();
+    if (!t) return null;
+    return [
+      "[고객 상담노트]",
+      t,
+      "",
+      "위본모터스 아우디 분당 · 기완성 팀장 " + TEL_DISP
+    ].join("\n");
+  }
+  function renderNote(){
+    var text = noteSummary();
+    setSummary("nSummaryText", text);
+    $("nCount").textContent = String($("nText").value.length);
+    if (text) {
+      setLink("nSms", true, null, text);
+      setLink("nMail", false, "고객 상담노트", text);
+    } else {
+      clearLinks(["nSms","nMail"]);
+    }
+    store("nText", $("nText").value);
+  }
+  $("nText").addEventListener("input", renderNote);
+
+  /* ── 복사 버튼 ─────────────────────────────────────── */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function(btn){
+    btn.addEventListener("click", function(){
+      var target = $(btn.getAttribute("data-copy"));
+      var text = target ? (typeof target.value === "string" ? target.value : target.textContent) : "";
+      var map = {qSummaryText:"qStatus", tSummaryText:"tStatus", sSummaryText:"sStatus", nSummaryText:"nStatus"};
+      if (!text) { say(map[btn.getAttribute("data-copy")] || "qStatus", "먼저 내용을 입력해 주세요.", true); return; }
+      copyText(text, function(ok){
+        if (ok) say(map[btn.getAttribute("data-copy")] || "qStatus", "복사했습니다. 카톡·문자에 붙여 넣으세요.");
+        else say(map[btn.getAttribute("data-copy")] || "qStatus", "자동 복사가 안 되면 위 내용을 길게 눌러 복사해 주세요.", true);
+      });
+    });
+  });
+
+  /* ── 초기화 ────────────────────────────────────────── */
+  fillModelSelect();
+  wantOptions();
+  trialOptions();
+  renderChips();
+  renderCars();
+
+  // 시승 차종이 재고 목록에 있으면 기본 선택을 첫 재고 차종으로
+  $("sCar").selectedIndex = 0;
+
+  // 저장된 작업 되살리기 (이 기기에서 쓰던 값)
+  (function restore(){
+    var pm = load("qModel");
+    if (pm) {
+      for (var i = 0; i < $("qModel").options.length; i++){
+        if ($("qModel").options[i].value === pm) { $("qModel").selectedIndex = i; break; }
+      }
+    }
+    var pp = load("qPrice");
+    if (pp) { quote.price = Number(pp) || quote.price; $("qPrice").value = comma(quote.price); }
+    var pd = load("qDown"); if (pd) { quote.down = Number(pd); $("qDown").value = String(quote.down); }
+    var pr = load("qRate"); if (pr) { quote.rate = Number(pr); $("qRate").value = String(quote.rate); }
+    var pt = load("qTerm");
+    if (pt) {
+      quote.term = Number(pt);
+      Array.prototype.forEach.call($("qTerm").querySelectorAll("button"), function(x){
+        x.setAttribute("aria-pressed", x.getAttribute("data-v") === pt ? "true" : "false");
+      });
+    }
+    ["tPlate","tModel","tYear","tKm"].forEach(function(id){ var v = load(id); if (v) $(id).value = v; });
+    var tw = load("tWant"); if (tw) $("tWant").value = tw;
+    var sd = load("sDate"); if (sd) $("sDate").value = sd;
+    var st = load("sTime"); if (st) $("sTime").value = st;
+    var sn = load("sName"); if (sn) $("sName").value = sn;
+    var sp = load("sTel"); if (sp) $("sTel").value = sp;
+    var nt = load("nText"); if (nt) $("nText").value = nt;
+  })();
+
+  updateQuote();
+  renderTrade();
+  renderTrial();
+  renderNote();
+})();
+</script>
+</body>
+</html>
