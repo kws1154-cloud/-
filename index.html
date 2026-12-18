@@ -440,7 +440,7 @@ footer p{margin:0 0 8px}
       <h2>견적 · 금융 계산기</h2>
       <span class="meta">예상치 · 상담 시 확정</span>
     </div>
-    <p class="lede">차량가와 선수금, 할부기간, 금리를 조절하면 월 예상 납입금이 바로 계산됩니다.</p>
+    <p class="lede">차량가와 선수금, 할부기간, 금리를 조절하면 월 예상 납입금이 바로 계산됩니다. 차량가는 아우디 코리아 공식 소비자가격(개소세 5% 기준, 부가세 포함)을 기본값으로 합니다.</p>
 
     <div class="calc">
       <div class="card pad">
@@ -450,9 +450,9 @@ footer p{margin:0 0 8px}
             <select id="qModel"></select>
           </div>
           <div class="field">
-            <label for="qPrice">차량가 (원)</label>
+            <label for="qPrice">차량가 (원 · 개소세 5% 기준)</label>
             <input type="text" id="qPrice" inputmode="numeric" value="86,900,000" aria-describedby="qPriceHint">
-            <span class="hint" id="qPriceHint">아우디 코리아 공식 소비자가격 기준 · 옵션·재고 조건에 따라 달라집니다</span>
+            <span class="hint" id="qPriceHint">아우디 코리아 공식 소비자가격 · 개소세 5% 기준(부가세 포함) · 옵션·재고 조건에 따라 달라집니다</span>
           </div>
 
           <div class="field">
@@ -694,7 +694,7 @@ footer p{margin:0 0 8px}
     <p><b>위본모터스(주)</b> · 아우디 공식딜러 (Gold Grade)<br>
     13572 경기도 성남시 분당구 새마을로 31 · 대표전화 031-743-0000<br>
     영업 <b>기완성 팀장</b> · 010-4170-7587 · <a href="mailto:kws@webonmotors.com">kws@webonmotors.com</a> · <a href="https://www.webonmotors.co.kr" target="_blank" rel="noopener">www.webonmotors.co.kr</a></p>
-    <p>표시된 가격은 아우디 코리아 공식 소비자가격을 기준으로 한 예상치이며, 실제 계약 조건과 재고는 상담 시 확정됩니다. 재고는 매일 갱신되며 실시간으로 변동될 수 있습니다.</p>
+    <p>표시된 가격은 아우디 코리아 공식 소비자가격(개소세 5% 기준, 부가세 포함)을 기준으로 한 예상치이며, 실제 계약 조건과 재고는 상담 시 확정됩니다. 재고는 매일 갱신되며 실시간으로 변동될 수 있습니다.</p>
   </footer>
 </div>
 
@@ -731,7 +731,7 @@ footer p{margin:0 0 8px}
 
   var STOCK = window.AUDI_STOCK || {asOf:"", total:0, models:[]};
 
-  /* 공식 소비자가격(부가세 포함) 기준 — 견적 계산기 기본값 */
+  /* 공식 소비자가격(개소세 5% 기준, 부가세 포함) — 견적 계산기 기본값 */
   var PRICES = [
     {m:"A3",  t:"40 TFSI Premium",                    p:52100000},
     {m:"A3",  t:"40 TFSI quattro Premium",            p:55100000},
@@ -1099,7 +1099,7 @@ footer p{margin:0 0 8px}
     return [
       "[아우디 견적 상담]",
       "· 차종: " + label,
-      "· 차량가: " + won(q.price),
+      "· 차량가: " + won(q.price) + " (개소세 5% 기준, 부가세 포함)",
       "· 선수금: " + quote.down + "% (" + won(q.down) + ")",
       "· 할부: " + q.term + "개월 / 연 " + q.rate + "%",
       "· 월 예상 납입금: 약 " + won(q.monthly) + " (원리금균등)",
