@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08090B">
+<meta name="theme-color" content="#F5F6F8">
 <title>기완성 팀장 | 아우디 분당 위본모터스 온라인 명함</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="기완성 팀장 | 아우디 분당 위본모터스 온라인 명함">
@@ -18,58 +18,54 @@
 <meta name="twitter:image" content="https://kws1154-cloud.github.io/-/og-card.jpg">
 
 <style>
-/* ─────────────────────────────────────────────────────────────
-   이 페이지가 화면 밖에서 무엇일 수 있는지:
-   1) 무광 검정 금속 명함 — 은빛 각인, 한 줄기 아우디 레드, 금박 등급 배지
-   2) 밤의 쇼룸 — 어두운 유리 바닥, 스포트라이트, 차 옆에 선 사람
-   3) 짙은 가죽 명함첩 — 가죽 결, 금박 이름, 안쪽에 꽂힌 카드 한 장
+@font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Medium.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:900;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Black.woff2) format("woff2")}
 
-   고른 것: 무광 검정 금속 명함. 손님 지갑에 들어가는 명함 한 장처럼, 화면 안에
-   카드 하나만 놓는다. 바탕은 거의 검정인 #08090B, 카드는 미세한 금속 광택이
-   도는 #101114. 이름과 연락처는 은백색으로 또렷하게, 전화 상담만 아우디 레드
-   (#BB0A30)로 채우고, Gold Grade 배지에만 금색(#D4B47A)을 쓴다. 사진은 명함에
-   붙은 정장 증명사진처럼 좌측에 크게 두고, 모든 버튼은 한 손 엄지에 닿게 놓는다.
+/* ─────────────────────────────────────────────────────────────
+   화이트 스튜디오 명함
+   깨끗한 화이트/라이트 실버 바탕, 진한 차콜 굵은 타이포,
+   아우디 레드(#BB0A30) 포인트. 야외·카톡 인앱에서도 눈이 편한 밝은 명함.
    ───────────────────────────────────────────────────────────── */
 :root{
-  --bg:#08090B;
-  --card:#101114;
-  --card-hi:#191B20;
-  --text:#F4F5F7;
-  --dim:#B1B6BE;
-  --mute:#9298A1;
-  --line:rgba(255,255,255,.085);
-  --line-strong:rgba(255,255,255,.16);
+  --bg:#F5F6F8;
+  --card:#FFFFFF;
+  --panel:#F5F6F8;
+  --ink:#111317;
+  --ink-2:#2B3038;
+  --mute:#6A727E;
+  --line:#E6E9EE;
+  --line-strong:#D6DAE1;
   --red:#BB0A30;
-  --red-hi:#D5143D;
-  --red-deep:#920724;
-  --gold:#D4B47A;
-  --gold-soft:rgba(212,180,122,.12);
-  --radius:26px;
-  color-scheme:dark;
+  --red-hi:#D2123A;
+  --red-deep:#980826;
+  --gold-ink:#6F5218;
+  --gold-line:#DFC48E;
+  color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{
   margin:0;
   min-height:100dvh;
-  color:var(--text);
-  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color:var(--ink);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
   font-size:16px;
   line-height:1.5;
-  letter-spacing:-.01em;
+  letter-spacing:-.012em;
   word-break:keep-all;
   -webkit-tap-highlight-color:transparent;
   background:
-    radial-gradient(90% 48% at 50% -12%, rgba(255,255,255,.13), transparent 62%),
-    radial-gradient(60% 32% at 100% 16%, rgba(187,10,48,.10), transparent 72%),
-    radial-gradient(55% 36% at 0% 92%, rgba(212,180,122,.045), transparent 72%),
-    var(--bg);
-  background-attachment:fixed;
+    radial-gradient(120% 42% at 50% -8%, #FFFFFF 0%, rgba(255,255,255,0) 62%),
+    linear-gradient(180deg, #FAFBFC 0%, var(--bg) 46%, #EFF1F4 100%);
 }
 a{color:inherit}
 button{font:inherit;color:inherit}
 img{display:block;max-width:100%}
-:focus-visible{outline:2px solid #FF6B84;outline-offset:3px;border-radius:10px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:10px}
 
 .stage{
   min-height:100dvh;
@@ -77,160 +73,125 @@ img{display:block;max-width:100%}
   align-items:center;
   justify-content:center;
   width:100%;
-  padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+  padding:14px 12px calc(14px + env(safe-area-inset-bottom));
 }
 .card{
   position:relative;
   width:100%;
   max-width:460px;
-  padding:14px 16px 12px;
-  border-radius:var(--radius);
-  overflow:hidden;
-  background:
-    radial-gradient(110% 42% at 50% 0%, rgba(255,255,255,.095), transparent 66%),
-    linear-gradient(155deg, #1B1D22 0%, #121418 32%, #0D0F12 100%);
-  border:1px solid var(--line-strong);
+  padding:20px 18px 16px;
+  border-radius:28px;
+  background:var(--card);
+  border:1px solid var(--line);
   box-shadow:
-    0 32px 80px rgba(0,0,0,.62),
-    0 6px 18px rgba(0,0,0,.45),
-    inset 0 1px 0 rgba(255,255,255,.20),
-    inset 0 0 0 1px rgba(255,255,255,.025);
-}
-.card::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  border-radius:inherit;
-  background:
-    repeating-linear-gradient(116deg, rgba(255,255,255,.016) 0 1px, transparent 1px 5px);
-  opacity:.55;
-  mix-blend-mode:screen;
+    0 22px 54px rgba(17,19,23,.10),
+    0 3px 10px rgba(17,19,23,.05);
 }
 
 /* ── 상단 표기 ─────────────────────────────────────────── */
 .head{
-  position:relative;
-  z-index:1;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  min-height:26px;
-  margin-bottom:11px;
+  margin-bottom:14px;
 }
 .wordmark{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  color:#E7E9ED;
+  color:var(--ink);
 }
-.wordmark svg{width:70px;height:22px;display:block}
+.wordmark svg{width:66px;height:20px;display:block}
 .wordmark span{
-  font-family:"Barlow Condensed","Pretendard",sans-serif;
-  font-size:15px;
-  font-weight:600;
-  letter-spacing:.19em;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:.2em;
   line-height:1;
 }
 .grade{
   display:inline-flex;
   align-items:center;
   gap:5px;
-  min-height:26px;
-  padding:0 10px 0 8px;
+  height:28px;
+  padding:0 11px 0 9px;
   border-radius:999px;
-  border:1px solid rgba(212,180,122,.42);
-  background:linear-gradient(145deg, rgba(212,180,122,.17), rgba(212,180,122,.07));
-  color:var(--gold);
-  font-family:"Barlow Condensed","Pretendard",sans-serif;
-  font-size:12px;
-  font-weight:600;
-  letter-spacing:.12em;
+  border:1px solid var(--gold-line);
+  background:linear-gradient(150deg, #FCF3E0 0%, #F3E2BB 100%);
+  color:var(--gold-ink);
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:.11em;
   line-height:1;
   white-space:nowrap;
 }
-.grade svg{width:12px;height:12px;flex:none}
+.grade svg{width:12px;height:12px;flex:none;color:#B08A3C}
 
 /* ── 사진과 이름 ───────────────────────────────────────── */
 .identity{
-  position:relative;
-  z-index:1;
   display:grid;
-  grid-template-columns:minmax(110px, 39%) minmax(0,1fr);
+  grid-template-columns:116px minmax(0,1fr);
   align-items:center;
   gap:18px;
-  margin-bottom:13px;
+  margin-bottom:18px;
 }
 .portrait{
   position:relative;
   aspect-ratio:516 / 774;
-  border-radius:16px;
+  border-radius:20px;
   overflow:hidden;
-  background:#34373C;
-  border:1px solid rgba(255,255,255,.18);
-  box-shadow:
-    0 15px 32px rgba(0,0,0,.48),
-    inset 0 1px 0 rgba(255,255,255,.20);
+  background:#E9ECEF;
+  border:1px solid #E1E4E9;
+  box-shadow:0 10px 24px rgba(17,19,23,.12);
 }
 .portrait img{
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:50% 20%;
-  filter:saturate(.88) contrast(1.035);
-}
-.portrait::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  border-radius:inherit;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07), inset 0 -22px 30px rgba(8,9,11,.12);
-  pointer-events:none;
+  object-position:50% 18%;
 }
 .who{min-width:0}
-.org{
-  margin:0 0 11px;
-  color:var(--dim);
-  font-size:13.5px;
-  font-weight:500;
-  line-height:1.45;
-  letter-spacing:-.015em;
+.eyebrow{
+  margin:0 0 5px;
+  color:var(--red);
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:.03em;
+  line-height:1.2;
 }
-.org span{color:var(--mute)}
 h1{
   margin:0;
-  font-size:clamp(30px, 8.7vw, 36px);
-  font-weight:800;
-  line-height:1.08;
+  font-size:clamp(34px, 9.8vw, 40px);
+  font-weight:900;
+  line-height:1.06;
   letter-spacing:-.055em;
   white-space:nowrap;
 }
 h1 .role{
   display:inline-block;
-  margin-left:3px;
-  font-size:.52em;
-  font-weight:650;
+  margin-left:2px;
+  font-size:.5em;
+  font-weight:800;
   letter-spacing:-.03em;
-  color:#D6D9DE;
-  vertical-align:.16em;
+  color:var(--ink-2);
+  vertical-align:.14em;
 }
-.dealer{
-  margin:10px 0 0;
-  color:var(--mute);
-  font-size:12px;
-  font-weight:550;
-  letter-spacing:.035em;
+.org{
+  margin:9px 0 0;
+  font-size:14px;
+  line-height:1.45;
+  color:var(--ink-2);
+  font-weight:600;
+  letter-spacing:-.015em;
 }
+.org span{display:block;color:var(--mute);font-weight:500;font-size:13.5px}
 
 /* ── 핵심 원터치 버튼 ──────────────────────────────────── */
 .actions{
-  position:relative;
-  z-index:1;
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:8px;
-  margin-bottom:11px;
+  gap:9px;
+  margin-bottom:14px;
 }
 .act{
   position:relative;
@@ -240,180 +201,209 @@ h1 .role{
   justify-content:center;
   gap:3px;
   min-width:0;
-  min-height:84px;
-  padding:11px 4px 10px;
-  border-radius:17px;
-  border:1px solid transparent;
+  min-height:108px;
+  padding:12px 4px 11px;
+  border-radius:20px;
+  border:1.5px solid transparent;
   text-align:center;
   text-decoration:none;
-  overflow:hidden;
   touch-action:manipulation;
-  transition:transform .14s ease, filter .14s ease, box-shadow .14s ease;
+  transition:transform .14s ease, filter .14s ease;
 }
-.act svg{width:24px;height:24px;display:block;margin-bottom:3px;flex:none}
+.act svg{width:27px;height:27px;display:block;margin-bottom:4px;flex:none}
 .act-label{
   display:block;
   max-width:100%;
-  font-size:clamp(12.8px, 3.55vw, 14px);
-  font-weight:750;
-  line-height:1.25;
+  font-size:clamp(14px, 3.9vw, 15px);
+  font-weight:800;
+  line-height:1.2;
   letter-spacing:-.035em;
   white-space:nowrap;
 }
 .act-sub{
   display:block;
   max-width:100%;
-  font-size:10.5px;
-  font-weight:550;
+  font-size:10.8px;
+  font-weight:600;
   line-height:1.25;
   letter-spacing:-.01em;
   white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
-.act:active{transform:scale(.972)}
+.act:active{transform:scale(.97)}
 .act-call{
   color:#FFFFFF;
-  background:linear-gradient(155deg, var(--red-hi) 0%, var(--red) 52%, var(--red-deep) 100%);
-  border-color:rgba(255,255,255,.12);
+  background:linear-gradient(160deg, var(--red-hi) 0%, var(--red) 52%, var(--red-deep) 100%);
   box-shadow:
-    0 12px 24px rgba(187,10,48,.29),
+    0 12px 24px rgba(187,10,48,.26),
     inset 0 1px 0 rgba(255,255,255,.24);
 }
-.act-call .act-sub{color:rgba(255,255,255,.86);font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:12px;letter-spacing:.055em}
+.act-call .act-sub{color:rgba(255,255,255,.92);letter-spacing:0}
 .act-kakao{
-  color:#111214;
-  background:linear-gradient(158deg, #FFFFFF 0%, #ECEDEF 100%);
-  border-color:rgba(255,255,255,.7);
+  color:#FFFFFF;
+  background:linear-gradient(160deg, #24272D 0%, #111317 100%);
   box-shadow:
-    0 10px 22px rgba(0,0,0,.34),
-    inset 0 -1px 0 rgba(0,0,0,.10);
-}
-.act-kakao .act-sub{color:#555B64;letter-spacing:-.015em}
-.act-save{
-  color:var(--text);
-  background:linear-gradient(155deg, #292C33 0%, #181A1F 100%);
-  border-color:rgba(255,255,255,.15);
-  box-shadow:
-    0 10px 22px rgba(0,0,0,.30),
+    0 10px 20px rgba(17,19,23,.20),
     inset 0 1px 0 rgba(255,255,255,.10);
 }
-.act-save svg{color:var(--gold)}
-.act-save .act-sub{color:#ADB3BC}
+.act-kakao .act-sub{color:#C3C8D0}
+.act-save{
+  color:var(--ink);
+  background:#FFFFFF;
+  border-color:var(--line-strong);
+  box-shadow:0 6px 14px rgba(17,19,23,.05);
+}
+.act-save svg{color:var(--red)}
+.act-save .act-sub{color:var(--mute)}
 
-/* ── 연락처 상세 ──────────────────────────────────────── */
-.details{
-  position:relative;
-  z-index:1;
-  border-top:1px solid var(--line);
+/* ── 컴팩트 정보 패널 ──────────────────────────────────── */
+.info{
+  border-radius:20px;
+  background:var(--panel);
+  border:1px solid #ECEEF2;
+  padding:12px 14px 10px;
 }
-.row{
-  display:grid;
-  grid-template-columns:67px minmax(0,1fr);
-  align-items:center;
-  min-height:44px;
-  padding:0 2px;
-  border-bottom:1px solid var(--line);
+.addr-line{
+  display:flex;
+  align-items:flex-start;
+  gap:7px;
 }
-.row:last-child{border-bottom:0}
-.k{
-  color:var(--mute);
-  font-size:11.5px;
-  font-weight:600;
-  letter-spacing:.02em;
-  line-height:1.3;
-}
-.v{
-  min-width:0;
-  color:var(--text);
-  font-size:14.5px;
-  font-weight:550;
-  line-height:1.35;
-  letter-spacing:-.015em;
-  text-decoration:none;
-  overflow-wrap:anywhere;
-}
-a.v{display:inline-flex;align-items:center;min-height:44px;transition:color .14s ease}
-a.v:hover{color:#FFFFFF;text-decoration:underline;text-decoration-color:rgba(255,255,255,.32);text-underline-offset:4px}
-.v.num{font-family:"Barlow Condensed","Pretendard",sans-serif;font-size:17px;font-weight:550;letter-spacing:.035em}
-.row-addr{align-items:start;padding-top:8px;padding-bottom:7px;min-height:0}
-.row-addr .k{padding-top:5px}
+.addr-line svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--red)}
 .addr-text{
-  display:block;
-  color:var(--text);
-  font-size:14px;
-  font-weight:550;
-  line-height:1.45;
-  letter-spacing:-.02em;
+  font-size:15.5px;
+  font-weight:700;
+  line-height:1.4;
+  letter-spacing:-.025em;
+  color:var(--ink);
   -webkit-user-select:text;
   user-select:text;
 }
-.addr-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.addr-tools{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:9px;
+}
 .chip{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:5px;
-  min-height:44px;
-  padding:0 12px;
-  border-radius:11px;
-  border:1px solid rgba(255,255,255,.13);
-  background:rgba(255,255,255,.045);
-  color:#DDE0E5;
-  font-size:12.5px;
-  font-weight:600;
+  gap:6px;
+  height:42px;
+  border-radius:13px;
+  border:1px solid var(--line-strong);
+  background:#FFFFFF;
+  color:var(--ink);
+  font-size:13.5px;
+  font-weight:700;
+  letter-spacing:-.015em;
   line-height:1;
-  letter-spacing:-.01em;
   text-decoration:none;
   cursor:pointer;
   touch-action:manipulation;
-  transition:background .14s ease, border-color .14s ease, transform .14s ease;
+  transition:background .14s ease, transform .14s ease, border-color .14s ease;
 }
-.chip svg{width:14px;height:14px;flex:none}
-.chip:active{transform:scale(.97);background:rgba(255,255,255,.09)}
-.chip:hover{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.075)}
+.chip svg{width:15px;height:15px;flex:none}
+.chip:active{transform:scale(.98)}
+.chip-dark{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:#FFFFFF;
+}
 .chip.is-done{
-  color:var(--gold);
-  border-color:rgba(212,180,122,.42);
-  background:var(--gold-soft);
+  background:#FCF3E0;
+  border-color:var(--gold-line);
+  color:var(--gold-ink);
 }
-
-/* ── 하단 안내 링크와 서명 ─────────────────────────────── */
-.more{
-  position:relative;
-  z-index:1;
+.grid2{
   display:grid;
-  gap:6px;
-  margin-top:10px;
+  grid-template-columns:auto minmax(0,1fr);
+  gap:12px;
+  margin-top:11px;
+  padding-top:11px;
+  border-top:1px solid #E2E5EA;
 }
-.more a{
+.cell{
+  display:block;
+  min-width:0;
+  text-decoration:none;
+}
+.cell .k{
+  display:block;
+  color:var(--mute);
+  font-size:11px;
+  font-weight:600;
+  line-height:1.3;
+  letter-spacing:.02em;
+}
+.cell .v{
+  display:block;
+  margin-top:1px;
+  color:var(--ink);
+  font-size:16px;
+  font-weight:800;
+  line-height:1.3;
+  letter-spacing:-.015em;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.cell .v.mail{font-size:12.4px;font-weight:700;letter-spacing:-.02em}
+.web-line{
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  min-height:52px;
-  padding:8px 12px 8px 14px;
-  border-radius:14px;
-  border:1px solid rgba(255,255,255,.09);
-  background:linear-gradient(135deg, rgba(255,255,255,.055), rgba(255,255,255,.022));
+  gap:7px;
+  margin-top:10px;
+  padding-top:9px;
+  border-top:1px solid #E2E5EA;
+  font-size:13.5px;
+  line-height:1.3;
   text-decoration:none;
-  transition:background .14s ease, border-color .14s ease, transform .14s ease;
 }
-.more a:active{transform:scale(.985);background:rgba(255,255,255,.085)}
-.more a:hover{border-color:rgba(255,255,255,.2)}
-.more-txt{display:flex;flex-direction:column;min-width:0}
-.more strong{font-size:13.5px;font-weight:650;line-height:1.35;letter-spacing:-.02em;color:#E8EAEE}
-.more small{margin-top:1px;color:#9399A2;font-size:11px;font-weight:500;line-height:1.35}
-.more svg{width:18px;height:18px;flex:none;color:#A8AEB8}
-.colophon{
-  position:relative;
-  z-index:1;
-  margin:8px 0 0;
+.web-line svg{width:15px;height:15px;flex:none;color:var(--mute)}
+.web-line .k{color:var(--mute);font-weight:600;font-size:12px}
+.web-line strong{color:var(--ink);font-weight:700;letter-spacing:-.015em}
+.web-line .chev{margin-left:auto;color:#9AA1AC;width:16px;height:16px;flex:none}
+
+/* ── 바로가기 3개 ──────────────────────────────────────── */
+.quick{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin-top:11px;
+}
+.quick a{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:70px;
+  padding:9px 4px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:#FFFFFF;
+  text-decoration:none;
   text-align:center;
-  color:#8E949E;
-  font-size:10.5px;
+  transition:transform .14s ease, border-color .14s ease;
+}
+.quick a:active{transform:scale(.98)}
+.quick svg{width:20px;height:20px;flex:none;color:var(--red)}
+.quick span{
+  font-size:12px;
+  font-weight:700;
+  line-height:1.28;
+  letter-spacing:-.02em;
+  color:var(--ink);
+  word-break:keep-all;
+}
+.colophon{
+  margin:9px 0 0;
+  text-align:center;
+  color:#8A919B;
+  font-size:11px;
   font-weight:500;
   line-height:1.4;
-  letter-spacing:.02em;
+  letter-spacing:.01em;
 }
 .sr-only{
   position:absolute;
@@ -424,32 +414,20 @@ a.v:hover{color:#FFFFFF;text-decoration:underline;text-decoration-color:rgba(255
   white-space:nowrap;
   border:0;
 }
-
 @media (max-width:365px){
-  .stage{padding-left:7px;padding-right:7px}
-  .card{padding-left:12px;padding-right:12px;border-radius:22px}
-  .identity{gap:14px}
-  .head{margin-bottom:11px}
-  .wordmark span{display:none}
-  .act{min-height:84px;padding-left:2px;padding-right:2px}
+  .stage{padding-left:8px;padding-right:8px}
+  .card{padding-left:14px;padding-right:14px}
+  .identity{grid-template-columns:102px minmax(0,1fr);gap:14px}
+  .act{min-height:100px}
   .act-sub{font-size:10px}
-  .act-call .act-sub{font-size:10px;letter-spacing:.02em}
-  .row{grid-template-columns:60px minmax(0,1fr)}
-  .v{font-size:13.5px}
-  .v.num{font-size:16px}
-  .chip{padding:0 10px;font-size:12px}
+  .addr-text{font-size:14.5px}
+  .cell .v{font-size:15.5px}
+  .cell .v.mail{font-size:11.6px}
+  .grid2{gap:10px}
 }
 @media (min-width:620px){
   .stage{padding:36px 24px calc(36px + env(safe-area-inset-bottom))}
-  .card{padding:22px 22px 18px}
-  .identity{gap:22px;margin-bottom:18px}
-  .head{margin-bottom:17px}
-  .actions{gap:10px;margin-bottom:16px}
-  .act{min-height:96px}
-  .act-label{font-size:14.5px}
-  .act-sub{font-size:11px}
-  .row{min-height:48px}
-  .v{font-size:15px}
+  .card{padding:24px 24px 20px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none !important}
@@ -462,11 +440,8 @@ a.v:hover{color:#FFFFFF;text-decoration:underline;text-decoration-color:rgba(255
 
     <header class="head">
       <div class="wordmark" aria-label="Audi">
-        <svg viewBox="0 0 92 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1">
-          <circle cx="13" cy="14" r="11"/>
-          <circle cx="35" cy="14" r="11"/>
-          <circle cx="57" cy="14" r="11"/>
-          <circle cx="79" cy="14" r="11"/>
+        <svg viewBox="0 0 92 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="13" cy="14" r="11"/><circle cx="35" cy="14" r="11"/><circle cx="57" cy="14" r="11"/><circle cx="79" cy="14" r="11"/>
         </svg>
         <span>AUDI</span>
       </div>
@@ -481,32 +456,32 @@ a.v:hover{color:#FFFFFF;text-decoration:underline;text-decoration-color:rgba(255
         <img src="profile.jpg" width="516" height="774" alt="기완성 팀장 정장 프로필 사진">
       </div>
       <div class="who">
-        <p class="org">위본모터스(주)<br><span>아우디 분당 전시장</span></p>
+        <p class="eyebrow">아우디 공식딜러</p>
         <h1>기완성 <span class="role">팀장</span></h1>
-        <p class="dealer">아우디 공식딜러</p>
+        <p class="org">위본모터스(주)<span>아우디 분당 전시장</span></p>
       </div>
     </section>
 
     <nav class="actions" aria-label="빠른 연락">
-      <a class="act act-call" href="tel:01041707587" aria-label="전화 상담 010-4170-7587">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <a class="act act-call" href="tel:01041707587" aria-label="전화 걸기 010-4170-7587">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.91.35 1.8.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c1 .35 1.9.58 2.81.7A2 2 0 0 1 22 16.92z"/>
         </svg>
-        <span class="act-label">전화 상담</span>
+        <span class="act-label">전화 걸기</span>
         <span class="act-sub">010-4170-7587</span>
       </a>
 
       <a class="act act-kakao" href="https://open.kakao.com/o/gMTRtX1i" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 1대1 상담 열기">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-          <path d="M8.2 11.6h.01M12 11.6h.01M15.8 11.6h.01" stroke-width="2.5"/>
+          <path d="M8.2 11.6h.01M12 11.6h.01M15.8 11.6h.01" stroke-width="2.7"/>
         </svg>
-        <span class="act-label">카톡 1:1 상담</span>
-        <span class="act-sub">open.kakao.com</span>
+        <span class="act-label">카톡 상담</span>
+        <span class="act-sub">1:1 오픈채팅</span>
       </a>
 
       <a class="act act-save" id="saveContact" href="#" download="기완성_팀장_위본모터스.vcf" aria-label="연락처 파일 vCard 저장">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="9.5" cy="7.5" r="3.5"/>
           <path d="M3.5 20c0-3.1 2.7-5.3 6-5.3 1.3 0 2.5.3 3.5.9"/>
           <path d="M19 8v6M16 11h6"/>
@@ -516,62 +491,53 @@ a.v:hover{color:#FFFFFF;text-decoration:underline;text-decoration-color:rgba(255
       </a>
     </nav>
 
-    <section class="details" aria-label="연락처 정보">
-      <div class="row">
-        <span class="k">휴대전화</span>
-        <a class="v num" href="tel:01041707587">010-4170-7587</a>
+    <section class="info" aria-label="연락처 정보">
+      <div class="addr-line">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span class="addr-text" id="addrText">경기도 성남시 분당구 새마을로 31</span>
       </div>
-      <div class="row">
-        <span class="k">전시장</span>
-        <a class="v num" href="tel:0317430000">031-743-0000</a>
+      <div class="addr-tools">
+        <a class="chip chip-dark" href="https://maps.google.com/?cid=3502692692194114895" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-8-8 19-2-8-9-3z"/></svg>
+          지도 보기
+        </a>
+        <button class="chip" id="copyAddr" type="button" data-copy="경기도 성남시 분당구 새마을로 31">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+          <span id="copyLabel">주소 복사</span>
+        </button>
       </div>
-      <div class="row">
-        <span class="k">이메일</span>
-        <a class="v" href="mailto:kws@webonmotors.com">kws@webonmotors.com</a>
+
+      <div class="grid2">
+        <a class="cell" href="tel:0317430000" aria-label="전시장 전화 031-743-0000">
+          <span class="k">전시장</span>
+          <span class="v">031-743-0000</span>
+        </a>
+        <a class="cell" href="mailto:kws@webonmotors.com" aria-label="이메일 kws@webonmotors.com">
+          <span class="k">이메일</span>
+          <span class="v mail">kws@webonmotors.com</span>
+        </a>
       </div>
-      <div class="row row-addr">
-        <span class="k">주소</span>
-        <div class="v">
-          <span class="addr-text" id="addrText">경기도 성남시 분당구 새마을로 31</span>
-          <div class="addr-tools">
-            <a class="chip" href="https://maps.google.com/?cid=3502692692194114895" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>
-              지도 보기
-            </a>
-            <button class="chip" id="copyAddr" type="button" data-copy="경기도 성남시 분당구 새마을로 31">
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-              <span id="copyLabel">주소 복사</span>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="row">
+
+      <a class="web-line" href="https://www.webonmotors.co.kr" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>
         <span class="k">홈페이지</span>
-        <a class="v" href="https://www.webonmotors.co.kr" target="_blank" rel="noopener noreferrer">www.webonmotors.co.kr</a>
-      </div>
+        <strong>www.webonmotors.co.kr</strong>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
     </section>
 
-    <nav class="more" aria-label="아우디 분당 전시장 안내">
+    <nav class="quick" aria-label="아우디 분당 전시장 안내">
       <a href="./">
-        <span class="more-txt">
-          <strong>즉시출고 재고 · 견적 상담</strong>
-          <small>아우디 분당 전시장</small>
-        </span>
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        <span>즉시출고 재고<br>견적 상담</span>
       </a>
       <a href="./guide.html">
-        <span class="more-txt">
-          <strong>📘 차량 어프로치 · 전 차종 사양 가이드</strong>
-          <small>트림별 제원 · 컬러 · 옵션 한눈에</small>
-        </span>
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5z"/><path d="M8 7h7M8 11h7M8 15h4"/></svg>
+        <span>차량 사양 가이드</span>
       </a>
       <a href="./service.html">
-        <span class="more-txt">
-          <strong>전국 서비스센터 안내</strong>
-          <small>가까운 공식 서비스센터 찾기</small>
-        </span>
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.4-.4-2.6 2.4-2.4z"/></svg>
+        <span>전국 서비스센터</span>
       </a>
     </nav>
 
@@ -583,8 +549,6 @@ a.v:hover{color:#FFFFFF;text-decoration:underline;text-decoration-color:rgba(255
 <script>
 (function () {
   "use strict";
-
-  /* 연락처 저장 — 휴대폰 연락처 앱이 읽는 vCard 3.0 파일을 그 자리에서 만든다. */
   var saveLink = document.getElementById("saveContact");
   if (saveLink) {
     var vcfLines = [
@@ -616,8 +580,6 @@ a.v:hover{color:#FFFFFF;text-decoration:underline;text-decoration-color:rgba(255
     }
   }
 
-  /* 주소 복사 — 화면의 주소를 실제로 선택한 뒤 복사를 시도한다.
-     복사가 막히는 화면에서도 주소가 선택된 채 남아 있어 길게 눌러 복사할 수 있다. */
   var copyBtn = document.getElementById("copyAddr");
   var copyLabel = document.getElementById("copyLabel");
   var copyStatus = document.getElementById("copyStatus");
@@ -643,9 +605,7 @@ a.v:hover{color:#FFFFFF;text-decoration:underline;text-decoration-color:rgba(255
       selection.removeAllRanges();
       selection.addRange(range);
       return true;
-    } catch (err) {
-      return false;
-    }
+    } catch (err) { return false; }
   }
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
