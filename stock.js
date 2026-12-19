@@ -1,17 +1,17 @@
 /* 위본모터스(주) 아우디 분당 전시장 · 가용재고 데이터
-   기준일 2026-12-19 · 총 292대 / 10개 차종
+   기준일 2026-12-20 · 총 290대 / 10개 차종
    출처: 위본모터스 AutoCRM · 재고차량조회
    이 파일은 scripts/build_stock.py 가 재고표 xlsx에서 자동 생성합니다.
    새 재고표로 다시 생성한 뒤 `mini-app update` 하면 페이지에 그대로 반영됩니다. */
 window.AUDI_STOCK = {
- "asOf": "2026-12-19",
+ "asOf": "2026-12-20",
  "source": "위본모터스 AutoCRM · 재고차량조회",
- "total": 292,
+ "total": 290,
  "models": [
   {
    "name": "A6",
-   "units": 141,
-   "specs": 29,
+   "units": 140,
+   "specs": 28,
    "rows": [
     {
      "trim": "45 TFSI quattro S-line",
@@ -236,20 +236,12 @@ window.AUDI_STOCK = {
      "hex": "#15161A",
      "int": "블랙",
      "units": 1
-    },
-    {
-     "trim": "55 TFSI quattro S-line",
-     "year": "2026",
-     "ext": "데이토나 그레이 / 브릴리언트 블랙",
-     "hex": "#6E7072",
-     "int": "블랙",
-     "units": 1
     }
    ]
   },
   {
    "name": "Q3",
-   "units": 69,
+   "units": 68,
    "specs": 18,
    "rows": [
     {
@@ -266,7 +258,7 @@ window.AUDI_STOCK = {
      "ext": "미소스 블랙",
      "hex": "#15161A",
      "int": "블랙",
-     "units": 8
+     "units": 7
     },
     {
      "trim": "TFSI quattro 190kW S-line",
